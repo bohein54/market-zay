@@ -1,280 +1,282 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Currency Converter</title>
-    <!-- Favicon Logo (Browser တက်ဘ်မှာပေါ်မည့် Logo) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%232563eb'/><text x='50' y='65' font-size='45' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>💱</text></svg>">
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            background-color: #f4f7f6;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .card {
-            background: #ffffff;
-            padding: 25px 30px;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-            width: 100%;
-            max-width: 400px;
-        }
-        /* App Logo ပုံစံ */
-        .app-logo-container {
-            text-align: center;
-            margin-bottom: 12px;
-        }
-        .app-logo {
-            width: 64px;
-            height: 64px;
-            background: linear-gradient(135deg, #2563eb, #1e40af);
-            border-radius: 50%;
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-        }
-        .app-logo svg {
-            width: 36px;
-            height: 36px;
-            fill: white;
-        }
-        h2 {
-            text-align: center;
-            color: #2c3e50;
-            margin-bottom: 6px;
-            font-size: 20px;
-        }
-        .live-status {
-            text-align: center;
-            font-size: 12px;
-            color: #16a34a;
-            margin-bottom: 15px;
-            font-weight: 600;
-            background: #f0fdf4;
-            padding: 8px;
-            border-radius: 8px;
-            border: 1px solid #bbf7d0;
-            line-height: 1.5;
-        }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 600;
-            color: #334155;
-            font-size: 14px;
-        }
-        input, select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 16px;
-            outline: none;
-            background-color: #fff;
-            transition: border-color 0.2s;
-        }
-        input:focus, select:focus {
-            border-color: #3b82f6;
-        }
-        .result-box {
-            margin-top: 20px;
-            padding: 15px;
-            background-color: #eff6ff;
-            border-radius: 8px;
-            text-align: center;
-            border: 1px solid #bfdbfe;
-        }
-        .result-title {
-            font-size: 13px;
-            color: #1e40af;
-            font-weight: 600;
-        }
-        .result-value {
-            font-size: 22px;
-            font-weight: bold;
-            color: #1e3a8a;
-            margin-top: 6px;
-            word-break: break-all;
-        }
-        .rate-settings {
-            background: #f8fafc;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            border: 1px solid #e2e8f0;
-        }
-        .rate-toggle {
-            font-size: 13px;
-            color: #2563eb;
-            cursor: pointer;
-            text-align: right;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-        .hidden {
-            display: none;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>ငွေလဲနှုန်း – မှောင်ခိုဈေး</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --card:#121b2e; --card2:#18243b; --line:#25324d;
+  --txt:#eaf0ff; --mut:#8fa0c4; --acc:#ffb020; --acc2:#ff7a18;
+  --good:#2ee59d; --bad:#ff5d6c; --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:"Noto Sans Myanmar","Inter",system-ui,sans-serif;
+  background:radial-gradient(1200px 600px at 50% -200px,#1b2a4d 0%,var(--bg) 60%) fixed;
+  color:var(--txt);min-height:100vh;padding:max(16px,env(safe-area-inset-top)) 14px 40px;line-height:1.6
+}
+.wrap{max-width:460px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 14px}
+h1{font-size:20px;font-weight:700;display:flex;gap:8px;align-items:center}
+h1 small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.badge{font-size:11px;padding:3px 10px;border-radius:99px;background:#3a1d22;color:#ff9aa5;border:1px solid #5a2a31}
+.badge.ok{background:#12301f;color:#7ff0b8;border-color:#1f5a38}
+
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);padding:6px;border-radius:16px;border:1px solid var(--line)}
+.tab{border:0;background:transparent;color:var(--mut);font:inherit;font-size:12px;font-weight:700;padding:10px 2px;border-radius:12px;cursor:pointer;transition:.2s}
+.tab span{display:block;font-size:10px;font-weight:400;opacity:.8}
+.tab.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1100;box-shadow:0 6px 18px #ff7a1840}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:14px}
+.rate-hero{text-align:center;padding:6px 0 2px}
+.rate-hero .lbl{font-size:12px;color:var(--mut)}
+.rate-hero .big{font-family:Inter,sans-serif;font-size:34px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(135deg,#ffd27a,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rate-hero .sub{font-size:12px;color:var(--mut)}
+
+label.f{display:block;font-size:12px;color:var(--mut);margin:14px 0 6px}
+.inp{display:flex;align-items:center;background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:0 14px;transition:.2s}
+.inp:focus-within{border-color:var(--acc)}
+.inp input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--txt);font:700 26px Inter,sans-serif;padding:14px 0}
+.inp .cur{font-size:13px;font-weight:700;color:var(--acc)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--card2);color:var(--mut);font:600 12px Inter,sans-serif;padding:6px 12px;border-radius:99px;cursor:pointer}
+.chip:active{transform:scale(.95)}
+
+.result{margin-top:16px;border-radius:16px;padding:16px;background:linear-gradient(135deg,#17331f,#0f2418);border:1px solid #1f5a38}
+.result .lbl{font-size:12px;color:#7fcfa2}
+.result .val{font-family:Inter,sans-serif;font-size:32px;font-weight:800;color:var(--good);word-break:break-all}
+.result .row{display:flex;justify-content:space-between;align-items:end;gap:8px}
+.copy{border:1px solid #1f5a38;background:#0d2216;color:#7ff0b8;font:inherit;font-size:12px;padding:6px 12px;border-radius:10px;cursor:pointer}
+
+.cmp{margin-top:12px;font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.up{color:var(--good)} .down{color:var(--bad)}
+
+.sec-h{display:flex;justify-content:space-between;align-items:center}
+.sec-h h2{font-size:14px}
+.btn{border:1px solid var(--line);background:var(--card2);color:var(--txt);font:inherit;font-size:12px;padding:7px 12px;border-radius:10px;cursor:pointer}
+.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1100;border:0;font-weight:700}
+.rates{display:grid;gap:10px;margin-top:12px}
+.rr{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card2);padding:12px 14px;border-radius:14px}
+.rr .n{font-size:13px}.rr .n small{display:block;color:var(--mut);font-size:11px}
+.rr .v{font:700 16px Inter,sans-serif;color:var(--acc)}
+.rr input{width:110px;background:#0d1627;border:1.5px solid var(--acc);border-radius:10px;color:var(--txt);font:700 16px Inter,sans-serif;padding:8px 10px;text-align:right;outline:0}
+.grp{margin-top:14px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 8px var(--good)}
+.dot.bl{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.rr .v.lv{color:var(--good)}
+.note{margin-top:16px;font-size:11px;color:var(--mut);text-align:center;padding:0 10px}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#0d2216;color:#7ff0b8;border:1px solid #1f5a38;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
 </head>
 <body>
+<div class="wrap">
+  <header>
+    <h1>💱 <div>ငွေလဲနှုန်း<small id="updated">ဈေးနှုန်း ဖတ်နေသည်...</small></div></h1>
+    <span class="badge" id="badge">မှောင်ခိုဈေး</span>
+  </header>
 
-<div class="card">
-    <!-- App Logo Icon ထည့်သွင်းထားသော နေရာ -->
-    <div class="app-logo-container">
-        <div class="app-logo">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.31-13.86c-1.22-.39-2.12-.91-2.7-1.57-.59-.66-.88-1.51-.88-2.55 0-1.2.49-2.23 1.48-3.1 1-.87 2.3-1.38 3.9-1.53V1h2v1.31c1.33.15 2.37.58 3.12 1.28.75.7 1.13 1.58 1.13 2.64 0 1.05-.33 1.94-.99 2.68-.66.74-1.61 1.3-2.84 1.68l-1.24.41c-1.39.46-2.4 1.01-3.04 1.65-.64.64-.96 1.45-.96 2.43 0 .97.38 1.77 1.14 2.4 0.76.63 1.8 0.98 3.12 1.06V21h-2v-1.3c-1.42-.15-2.53-.59-3.33-1.32-.8-.73-1.2-1.69-1.2-2.88 0-1.12.39-2.07 1.17-2.85.78-.78 1.85-1.37 3.21-1.77l1.23-.42c1.37-.46 2.34-.99 2.91-1.6.57-.61.85-1.39.85-2.33 0-.91-.35-1.68-1.04-2.31-.69-.63-1.65-.99-2.88-1.08V3.53z"/>
-            </svg>
-        </div>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-p="thbusd">🇹🇭→🇺🇸<span>THB → USD</span></button>
+    <button class="tab" data-p="thbmmk">🇹🇭→🇲🇲<span>THB → MMK</span></button>
+    <button class="tab" data-p="mmkthb">🇲🇲→🇹🇭<span>MMK → THB</span></button>
+  </div>
+
+  <div class="card">
+    <div class="rate-hero">
+      <div class="lbl" id="heroLbl"></div>
+      <div class="big" id="heroVal">–</div>
+      <div class="sub" id="heroSub"></div>
     </div>
 
-    <h2>💱 ငွေလဲလှယ်ရေး </h2>
-    
-    <!-- Live နှုန်းထားများ တိုက်ရိုက်ပြမည့်နေရာ -->
-    <div class="live-status" id="liveStatus">
-         🌐 Today ဗဟိုဘဏ်ပေါက်စျေးကို ချိတ်ဆက်ပေးနေပါသည်...
-    </div>
+    <label class="f" id="inLbl">ပမာဏ</label>
+    <div class="inp"><input id="amt" type="text" inputmode="decimal" placeholder="0" autocomplete="off"><span class="cur" id="inCur"></span></div>
+    <div class="chips" id="chips"></div>
 
-    <!-- ပေါက်ဈေးများ (Live ဖြင့် အလိုအလျောက် ဖြည့်ပေးမည်) -->
-    <div class="rate-toggle" onclick="toggleRates()">⚙️ ဈေးနှုန်းများ စစ်ဆေးရန်/ပြင်ရန်</div>
-    <div id="rateSection" class="rate-settings hidden">
-        <div class="form-group" style="margin-bottom: 8px;">
-            <label>1 USD ➔ THB (Live Rate)</label>
-            <input type="number" id="usdThbRate" value="35" step="0.01" oninput="calculate()">
-        </div>
-        <div class="form-group" style="margin-bottom: 8px;">
-            <label>1 USD ➔ MMK (Live Rate)</label>
-            <input type="number" id="usdMmkRate" value="2100" step="1" oninput="calculate()">
-        </div>
-        <div class="form-group" style="margin-bottom: 0;">
-            <label>၁ ဘတ် ➔ ကျပ် (တွက်ချက်မှုနှုန်း)</label>
-            <input type="number" id="thbMmkCustom" value="120" step="0.1" oninput="calculate()">
-        </div>
+    <div class="result">
+      <div class="lbl" id="outLbl">ရရှိမည့်ငွေ</div>
+      <div class="row"><div class="val" id="out">0</div><button class="copy" id="copy">ကူးမည်</button></div>
     </div>
+    <div class="cmp" id="cmp"></div>
+  </div>
 
-    <!-- ငွေကြေး အမျိုးအစား ရွေးချယ်ရန် -->
-    <div class="form-group">
-        <label for="currencyType">တွက်ချက်မည့် ငွေကြေးအမျိုးအစား</label>
-        <select id="currencyType" onchange="changeCurrencyType()">
-            <option value="thb">฿ 🇹🇭 ထိုင်းဘတ် ➔ မြန်မာကျပ် (THB to MMK)</option>
-            <option value="mmk">💰 MMK မြန်မာကျပ် ➔ ထိုင်းဘတ် (MMK to THB)</option>
-            <option value="usdToThb">💵 USD ➔ ထိုင်းဘတ် (USD to THB)</option>
-            <option value="usdToMmk">💵 USD ➔ မြန်မာကျပ် (USD to MMK)</option>
-        </select>
+  <div class="card">
+    <div class="sec-h"><h2>📊 ယနေ့ဈေးနှုန်းများ</h2><button class="btn" id="editBtn">✏️ ပြင်မည်</button></div>
+    <div class="grp"><span class="dot"></span>Live ဈေး <span style="color:var(--mut);font-weight:400" id="liveT"></span></div>
+    <div class="rates" id="ratesLive"></div>
+    <div class="grp"><span class="dot bl"></span>နယ်စပ်ငွေလဲစျေးနှုန်း(ပြင်နိုင်)</div>
+    <div class="rates" id="rates"></div>
+    <div class="hide" id="editActions" style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" id="resetBtn">မူလပြန်ထား</button>
+      <button class="btn pri" id="saveBtn">သိမ်းမည်</button>
     </div>
+  </div>
 
-    <!-- ပမာဏ ထည့်ရန် အကွက် -->
-    <div class="form-group">
-        <label id="inputLabel" for="amountInput">ထိုင်းဘတ်ငွေ (THB)</label>
-        <input type="number" id="amountInput" placeholder="ပမာဏထည့်ပါ" value="100" oninput="calculate()">
-    </div>
-
-    <!-- ရလဒ်ပြကွက် -->
-    <div class="result-box">
-        <div class="result-title" id="resultTitle">ရရှိမည့် မြန်မာကျပ်ငွေ</div>
-        <div class="result-value" id="resultValue">0 MMK</div>
-    </div>
+  <p class="note">ဈေးနှုန်းများသည် ရောင်း/ဝယ်သူ၊ အချိန်အလိုက် ပြောင်းလဲနိုင်သည်။ ကိုးကားရန်သာ ဖြစ်ပြီး အတည်ပြုဈေးအတွက် အရောင်းအဝယ်မလုပ်မီ ပြန်မေးပါ။</p>
 </div>
+<div class="toast" id="toast"></div>
 
 <script>
-    async function fetchLiveRates() {
-        try {
-            const response = await fetch('https://open.er-api.com/v6/latest/USD');
-            const data = await response.json();
-            
-            if (data && data.rates) {
-                let usdThb = data.rates.THB || 35;
-                let usdMmk = data.rates.MMK || 2100;
-                let thbMmk = usdMmk / usdThb;
+const $ = s => document.querySelector(s);
+const LS = 'mz_rates_v2';
+const DEFAULTS = { thbmmk: 120, mmkthb: 125, updated: null, source: 'default' };
+// ဈေးသုံးမျိုး: usdthb = 1 USD ဘယ်နှစ်ဘတ် | thbmmk = 1 ဘတ် ဘယ်နှစ်ကျပ် (ဘတ်ပေး၍ ကျပ်ယူ) | mmkthb = 1 ဘတ်ရဖို့ ကျပ်ဘယ်လောက်ပေးရ (ကျပ်ပေး၍ ဘတ်ယူ)
 
-                document.getElementById('usdThbRate').value = usdThb.toFixed(2);
-                document.getElementById('usdMmkRate').value = usdMmk.toFixed(2);
-                document.getElementById('thbMmkCustom').value = thbMmk.toFixed(2);
+const PAIRS = {
+  thbusd:{ name:'THB → USD', from:'THB', to:'USD', fromN:'ထိုင်းဘတ်', toN:'အမေရိကန်ဒေါ်လာ', chips:[100,500,1000,5000], dec:2,
+    label:'1 ဘတ် =', unit:'ဒေါ်လာ', calc:(a,r)=>a*r, live:true, hd:4 },
+  thbmmk:{ name:'THB → MMK', from:'THB', to:'MMK', fromN:'ထိုင်းဘတ်', toN:'မြန်မာကျပ်', chips:[1000,5000,10000,50000], dec:0,
+    label:'1 ဘတ် =', unit:'ကျပ်', calc:(a,r)=>a*r },
+  mmkthb:{ name:'MMK → THB', from:'MMK', to:'THB', fromN:'မြန်မာကျပ်', toN:'ထိုင်းဘတ်', chips:[100000,500000,1000000,5000000], dec:2,
+    label:'1 ဘတ်ယူရန် ကျပ်', unit:'ကျပ်', calc:(a,r)=>a/r }
+};
 
-                document.getElementById('liveStatus').innerHTML = `
-                    🟢 <b> Today ဗဟိုဘဏ်ပေါက်စျေး </b><br>
-                    1 USD = <b>${usdThb.toFixed(2)} THB</b> | 1 THB = <b>${thbMmk.toFixed(2)} MMK</b><br>
-                    1 USD = <b>${usdMmk.toLocaleString('en-US', {maximumFractionDigits: 0})} MMK</b>
-                `;
-                calculate();
-            }
-        } catch (error) {
-            document.getElementById('liveStatus').innerText = "⚠️ Today ဗဟိုဘဏ်ပေါက်စျေးကိုမရနိုင်ပါ (ပုံသေ သတ်မှတ်ဈေးကို သုံးနေပါသည်)";
-            document.getElementById('liveStatus').style.color = "#dc2626";
-            calculate();
-        }
-    }
+const getRate = k => k==='thbusd' ? (live?1/live.thb:0) : rates[k];
+let cur = 'thbusd', cbm = null, rates = {...DEFAULTS}, live = null, editing = false;
 
-    function toggleRates() {
-        const rateSection = document.getElementById('rateSection');
-        rateSection.classList.toggle('hidden');
-    }
+const fmt = (n,d=2) => isFinite(n) ? n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}) : '0';
+const parse = s => parseFloat(String(s).replace(/[,\s]/g,'')) || 0;
+const toast = m => { const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1600); };
 
-    function changeCurrencyType() {
-        const type = document.getElementById('currencyType').value;
-        const inputLabel = document.getElementById('inputLabel');
-        
-        if (type === 'thb') {
-            inputLabel.innerText = "ထိုင်းဘတ်ငွေ (THB)";
-        } else if (type === 'mmk') {
-            inputLabel.innerText = "မြန်မာကျပ်ငွေ (MMK)";
-        } else if (type === 'usdToThb' || type === 'usdToMmk') {
-            inputLabel.innerText = "အမေရိကန်ဒေါ်လာ (USD)";
-        }
-        calculate();
-    }
+async function loadRates(){
+  let base = {...DEFAULTS};
+  try{
+    const r = await fetch('rates.json?t='+Date.now(), {cache:'no-store'});
+    if(r.ok){ const j = await r.json(); base = {...base, ...j, source:'shared'}; }
+  }catch(e){}
+  try{
+    const l = JSON.parse(localStorage.getItem(LS)||'null');
+    if(l) base = {...base, ...l, source:'local'};
+  }catch(e){}
+  rates = base;
+}
 
-    function calculate() {
-        const type = document.getElementById('currencyType').value;
-        const amount = parseFloat(document.getElementById('amountInput').value) || 0;
-        
-        const usdThbRate = parseFloat(document.getElementById('usdThbRate').value) || 1;
-        const usdMmkRate = parseFloat(document.getElementById('usdMmkRate').value) || 1;
-        const thbMmkCustom = parseFloat(document.getElementById('thbMmkCustom').value) || 0;
+function parseCBM(j){
+  let base = j.base || j.base_currency || null, list = [];
+  const src = j.rates || j.data || j;
+  if(Array.isArray(src)) list = src;
+  else if(src && typeof src==='object') list = Object.entries(src).map(([q,v])=>({quote:q,rate:typeof v==='object'?(v.rate??v.mid??v.value):v}));
+  const m = {}; let date = j.date || null;
+  list.forEach(e=>{
+    const q = (e.quote||e.currency||e.code||e.symbol||'').toUpperCase();
+    const b = (e.base||base||'').toUpperCase();
+    const v = parseFloat(e.rate ?? e.mid ?? e.value);
+    if(b) base = b;
+    if(e.date) date = e.date;
+    if(q && v>0) m[q] = v;
+  });
+  if(base) m[base] = 1;
+  if(m.MMK && m.THB) return { mmkPerThb: m.MMK/m.THB, date };
+  return null;
+}
+async function loadCBM(){
+  try{
+    const r = await fetch('https://api.frankfurter.dev/v2/providers/cbm/rates');
+    const c = parseCBM(await r.json());
+    if(c){ cbm = {rate:c.mmkPerThb, src:'CBM', t:c.date}; return; }
+  }catch(e){}
+  if(live) cbm = {rate:live.mmk/live.thb, src:'ခန့်မှန်း', t:null};
+}
+async function loadLive(){
+  try{
+    const r = await fetch('https://open.er-api.com/v6/latest/USD');
+    const j = await r.json();
+    live = { thb:j.rates.THB, mmk:j.rates.MMK, t:j.time_last_update_utc };
+    const official = live.mmk/live.thb;
+  }catch(e){
+    toast('Live ဈေး ယူ၍မရပါ');
+  }
+  await loadCBM();
+  render();
+}
 
-        const resultTitle = document.getElementById('resultTitle');
-        const resultValue = document.getElementById('resultValue');
+function saveLocal(){ localStorage.setItem(LS, JSON.stringify({thbmmk:rates.thbmmk,mmkthb:rates.mmkthb,updated:rates.updated})); }
 
-        if (type === 'thb') {
-            let totalMmk = amount * thbMmkCustom;
-            resultTitle.innerText = "ရရှိမည့် မြန်မာကျပ်ငွေ";
-            resultValue.innerText = totalMmk.toLocaleString('en-US', {maximumFractionDigits: 2}) + " MMK";
-        } 
-        else if (type === 'mmk') {
-            let totalThb = thbMmkCustom > 0 ? amount / thbMmkCustom : 0;
-            resultTitle.innerText = "ရရှိမည့် ထိုင်းဘတ်ငွေ";
-            resultValue.innerText = totalThb.toLocaleString('en-US', {maximumFractionDigits: 2}) + " THB";
-        } 
-        else if (type === 'usdToThb') {
-            let totalThb = amount * usdThbRate;
-            resultTitle.innerText = "ရရှိမည့် ထိုင်းဘတ်ငွေ (Live)";
-            resultValue.innerText = totalThb.toLocaleString('en-US', {maximumFractionDigits: 2}) + " THB";
-        }
-        else if (type === 'usdToMmk') {
-            let totalMmk = amount * usdMmkRate;
-            resultTitle.innerText = "ရရှိမည့် မြန်မာကျပ်ငွေ (Live)";
-            resultValue.innerText = totalMmk.toLocaleString('en-US', {maximumFractionDigits: 2}) + " MMK";
-        }
-    }
+function render(){
+  const p = PAIRS[cur], r = getRate(cur);
+  // hero
+  $('#heroLbl').textContent = p.label;
+  $('#heroVal').textContent = (r?fmt(r,p.hd||2):'–') + ' ' + p.unit;
+  $('#heroSub').textContent = p.live ? '🟢 Live ဈေး' : cur==='mmkthb' ? 'ကျပ်ပေး၍ ဘတ်ယူသည့်နှုန်း' : cur==='thbmmk' ? 'ဘတ်ပေး၍ ကျပ်ယူသည့်နှုန်း' : 'ဒေါ်လာရောင်းသည့်နှုန်း';
+  // input labels
+  $('#inLbl').textContent = `${p.fromN} (${p.from})`;
+  $('#inCur').textContent = p.from;
+  $('#outLbl').textContent = `ရရှိမည့် ${p.toN} (${p.to})`;
+  $('#chips').innerHTML = p.chips.map(c=>`<button class="chip" data-v="${c}">${fmt(c,0)}</button>`).join('');
+  // compute
+  const a = parse($('#amt').value);
+  const res = p.calc(a, r);
+  $('#out').textContent = fmt(res, p.dec) + ' ' + p.to;
+  // compare with official
+  let cmp = '';
+  if(cbm && a && !p.live){
+    const offRate = cbm.rate;
+    const offRes = p.calc(a, offRate);
+    const diff = res - offRes, pct = offRes ? diff/offRes*100 : 0;
+    const good = diff>=0;
+    cmp = `<span>🏦 ဘဏ်ပေါက်ဈေး: ${fmt(offRes,p.dec)} ${p.to}</span><span class="${good?'up':'down'}">${good?'▲':'▼'} ${fmt(Math.abs(diff),p.dec)} ${p.to} (${pct>=0?'+':''}${pct.toFixed(1)}%)</span>`;
+  }
+  $('#cmp').innerHTML = cmp;
+  // rates list
+  const rows = [
+    ['thbmmk','🇹🇭 THB → 🇲🇲 MMK','1 ဘတ် = ကျပ်'],
+    ['mmkthb','🇲🇲 MMK → 🇹🇭 THB','1 ဘတ်ယူရန် ကျပ်']
+  ];
+  const lrows = [
+    ['thbusd','🇹🇭 THB → 🇺🇸 USD','1 ဘတ် = ဒေါ်လာ',live?fmt(getRate('thbusd'),4):'...'],
+    ['cbm','🏦 မြန်မာဘဏ် (CBM)','1 ဘတ် = ကျပ်'+(cbm&&cbm.src!=='CBM'?' · ခန့်မှန်း':''),cbm?fmt(cbm.rate,2):'...']
+  ];
+  $('#ratesLive').innerHTML = lrows.map(([k,n,s,v])=>`
+    <div class="rr"><div class="n">${n}<small>${s}</small></div><div class="v lv">${v}</div></div>`).join('');
+  if(live) $('#liveT').textContent = '· ' + new Date(live.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  $('#rates').innerHTML = rows.map(([k,n,s])=>`
+    <div class="rr"><div class="n">${n}<small>${s}</small></div>
+    ${editing?`<input data-k="${k}" inputmode="decimal" value="${rates[k]}">`:`<div class="v">${fmt(rates[k],2)}</div>`}</div>`).join('');
+  $('#editActions').classList.toggle('hide', !editing);
+  $('#editBtn').textContent = editing ? '✖ ပိတ်မည်' : '✏️ ပြင်မည်';
+  // header
+  const b = $('#badge');
+  if(rates.source==='default'){ b.textContent='မပြင်ရသေး'; b.className='badge'; }
+  else { b.textContent='မှောင်ခိုဈေး'; b.className='badge ok'; }
+  $('#updated').textContent = rates.updated ? 'ပြင်ထားချိန် – ' + new Date(rates.updated).toLocaleString('my-MM',{dateStyle:'medium',timeStyle:'short'}) : 'ဈေးနှုန်းကို ပြင်ဆင်ပါ';
+}
 
-    window.onload = function() {
-        fetchLiveRates();
-    };
+// events
+$('#tabs').addEventListener('click', e=>{
+  const t = e.target.closest('.tab'); if(!t) return;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x===t));
+  cur = t.dataset.p; $('#amt').value=''; render();
+});
+$('#amt').addEventListener('input', e=>{
+  const raw = e.target.value.replace(/[^0-9.]/g,'');
+  const [i,...d] = raw.split('.');
+  e.target.value = (i?Number(i).toLocaleString('en-US'):'') + (d.length?'.'+d.join(''):'');
+  render();
+});
+$('#chips').addEventListener('click', e=>{
+  const c = e.target.closest('.chip'); if(!c) return;
+  $('#amt').value = Number(c.dataset.v).toLocaleString('en-US'); render();
+});
+$('#copy').addEventListener('click', ()=>{
+  const v = $('#out').textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('ကူးပြီးပါပြီ ✓')).catch(()=>toast(v));
+});
+$('#editBtn').addEventListener('click', ()=>{ editing=!editing; render(); });
+$('#saveBtn').addEventListener('click', ()=>{
+  document.querySelectorAll('#rates input').forEach(i=>{ const v=parse(i.value); if(v>0) rates[i.dataset.k]=v; });
+  rates.updated = new Date().toISOString(); rates.source='local';
+  saveLocal(); editing=false; render(); toast('သိမ်းပြီးပါပြီ ✓');
+});
+$('#resetBtn').addEventListener('click', async ()=>{
+  localStorage.removeItem(LS); editing=false; await loadRates(); render(); toast('မူလဈေးသို့ ပြန်ထားပြီး');
+});
+
+(async()=>{ await loadRates(); render(); loadLive(); })();
 </script>
-
 </body>
 </html>
