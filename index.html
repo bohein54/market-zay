@@ -51,9 +51,9 @@ label.f{display:block;font-size:12px;color:var(--mut);margin:14px 0 6px}
 
 .result{margin-top:16px;border-radius:16px;padding:16px;background:linear-gradient(135deg,#17331f,#0f2418);border:1px solid #1f5a38}
 .result .lbl{font-size:12px;color:#7fcfa2}
-.result .val{font-family:Inter,sans-serif;font-size:32px;font-weight:800;color:var(--good);word-break:break-all}
+.result .val{font-family:Inter,sans-serif;font-size:32px;font-weight:800;color:var(--good);white-space:nowrap;overflow:hidden;flex:1;min-width:0}
 .result .row{display:flex;justify-content:space-between;align-items:end;gap:8px}
-.copy{border:1px solid #1f5a38;background:#0d2216;color:#7ff0b8;font:inherit;font-size:12px;padding:6px 12px;border-radius:10px;cursor:pointer}
+.copy{flex-shrink:0;border:1px solid #1f5a38;background:#0d2216;color:#7ff0b8;font:inherit;font-size:12px;padding:6px 12px;border-radius:10px;cursor:pointer}
 
 .cmp{margin-top:12px;font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .up{color:var(--good)} .down{color:var(--bad)}
@@ -74,6 +74,10 @@ label.f{display:block;font-size:12px;color:var(--mut);margin:14px 0 6px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cols .grp{margin-top:12px;font-size:11px;white-space:nowrap}
 .cols .rates{gap:8px}
+.clock{margin-top:8px;font-size:11px;white-space:nowrap;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;justify-content:space-between;gap:8px;font-family:Inter,sans-serif}
+.clock b{color:var(--acc);font-variant-numeric:tabular-nums}
+.pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:6px;animation:pl 1.4s infinite}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.25}}
 .tm{font-size:10px;color:var(--mut);margin-top:2px;line-height:1.4;min-height:14px}
 .cols .rr{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px}
 .cols .rr .n{font-size:12px}
@@ -94,6 +98,7 @@ label.f{display:block;font-size:12px;color:var(--mut);margin:14px 0 6px}
 
   <div class="card">
     <div class="sec-h"><h2>📊 ယနေ့ဈေးနှုန်းများ</h2><button class="btn" id="editBtn">✏️ ပြင်မည်</button></div>
+    <div class="clock"><span><span class="pulse"></span>🕐 Asia/Bangkok (UTC+7)</span><b id="clock">--:--:--</b></div>
     <div class="cols">
       <div>
         <div class="grp"><span class="dot"></span>Live ဈေး</div>
@@ -150,12 +155,12 @@ const DEFAULTS = { thbmmk: 120, mmkthb: 125, updated: null, source: 'default' };
 
 const PAIRS = {
   usdthb:{ from:'USD', to:'THB', fromN:'အမေရိကန်ဒေါ်လာ', toN:'ထိုင်းဘတ်', chips:[50,100,500,1000], dec:2,
-    label:'1 ဒေါ်လာ =', unit:'ဘတ်', calc:(a,r)=>a*r, live:true, hd:2, g:'usdthb', opp:'thbusd' },
+    label:'1 ဒေါ်လာ =', unit:'ဘတ်', calc:(a,r)=>a*r, live:true, hd:3, g:'usdthb', opp:'thbusd' },
   thbusd:{ from:'THB', to:'USD', fromN:'ထိုင်းဘတ်', toN:'အမေရိကန်ဒေါ်လာ', chips:[100,500,1000,5000], dec:2,
     label:'1 ဘတ် =', unit:'ဒေါ်လာ', calc:(a,r)=>a*r, live:true, hd:4, g:'usdthb', opp:'usdthb' },
-  thbmmk:{ from:'THB', to:'MMK', fromN:'ထိုင်းဘတ်', toN:'မြန်မာကျပ်', chips:[100,1000,5000,10000,50000], dec:0,
+  thbmmk:{ from:'THB', to:'MMK', fromN:'ထိုင်းဘတ်', toN:'မြန်မာကျပ်', chips:[1000,5000,10000,50000], dec:0,
     label:'1 ဘတ် =', unit:'ကျပ်', calc:(a,r)=>a*r, g:'thbmmk', opp:'mmkthb' },
-  mmkthb:{ from:'MMK', to:'THB', fromN:'မြန်မာကျပ်', toN:'ထိုင်းဘတ်', chips:[10000,100000,500000,1000000,5000000], dec:2,
+  mmkthb:{ from:'MMK', to:'THB', fromN:'မြန်မာကျပ်', toN:'ထိုင်းဘတ်', chips:[100000,500000,1000000,5000000], dec:2,
     label:'1 ဘတ်ယူရန် ကျပ်', unit:'ကျပ်', calc:(a,r)=>a/r, g:'thbmmk', opp:'thbmmk' }
 };
 
@@ -164,7 +169,8 @@ let cur = 'thbmmk', cbm = null, bn = null, rates = {...DEFAULTS}, live = null, e
 
 const fmt = (n,d=2) => isFinite(n) ? n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}) : '0';
 const TZ = 'Asia/Bangkok';
-const fmtT = d => { const x = new Date(d); return isNaN(x) ? '–' : x.toLocaleString('en-GB',{timeZone:TZ,day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}) + ' (UTC+7)'; };
+const tickClock = () => { $('#clock').textContent = new Date().toLocaleString('en-GB',{timeZone:TZ,day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}); };
+const fmtT = d => { const x = new Date(d); return isNaN(x) ? '–' : x.toLocaleString('en-GB',{timeZone:TZ,day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}); };
 const parse = s => parseFloat(String(s).replace(/[,\s]/g,'')) || 0;
 const toast = m => { const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1600); };
 
@@ -205,13 +211,16 @@ async function loadCBM(){
     const c = parseCBM(await r.json());
     if(c){ cbm = {rate:c.mmkPerThb, src:'CBM', t:c.date}; return; }
   }catch(e){}
-  if(live) cbm = {rate:live.mmk/live.thb, src:'ခန့်မှန်း', t:null};
+  if(live && live.mmk) cbm = {rate:live.mmk/live.thb, src:'ခန့်မှန်း', t:null};
 }
 // Binance P2P (USDT ကို ကြားခံထား၍ THB/MMK cross rate တွက်)
+// Binance က browser ကနေ တိုက်ရိုက်ခေါ်တာ ပိတ်ထားရင် Cloudflare Worker (worker.js) URL ကို ဒီမှာ ထည့်ပါ
+const P2P_URL = 'binance-p2p.keekeego8.workers.dev';
+let bnErr = false;
 async function p2p(fiat, tradeType){
   const ctl = new AbortController(); const to = setTimeout(()=>ctl.abort(), 9000);
   try{
-    const r = await fetch('https://p2p.binance.com/bapi/c2c/v2/friendly/c2c/adv/search',{
+    const r = await fetch(P2P_URL,{
       method:'POST', signal:ctl.signal, headers:{'Content-Type':'application/json'},
       body: JSON.stringify({fiat, page:1, rows:10, tradeType, asset:'USDT', countries:[], proMerchantAds:false, shieldMerchantAds:false, publisherType:null, payTypes:[], classifies:['mass','profession']})
     });
@@ -226,15 +235,26 @@ async function loadBinance(){
     const [thbBuy, thbSell, mmkBuy, mmkSell] = await Promise.all([p2p('THB','BUY'),p2p('THB','SELL'),p2p('MMK','BUY'),p2p('MMK','SELL')]);
     // THB→MMK: THB နဲ့ USDT ဝယ် (thbBuy) → USDT ရောင်း၍ MMK ရ (mmkSell)
     // MMK→THB: MMK နဲ့ USDT ဝယ် (mmkBuy) → USDT ရောင်း၍ THB ရ (thbSell)
-    bn = { thbmmk: mmkSell/thbBuy, mmkthb: mmkBuy/thbSell, t: new Date() };
-  }catch(e){ /* ချိတ်မရရင် ကိုယ်တိုင်ထည့်ထားတဲ့ဈေး သုံး */ }
+    bn = { thbmmk: mmkSell/thbBuy, mmkthb: mmkBuy/thbSell, t: new Date() }; bnErr = false;
+  }catch(e){ bnErr = true; }
   render();
+}
+// USD/THB ကို Binance spot (USDT/THB) ကနေ စက္ကန့်တိုင်း update
+let spot = null;
+function applySpot(){ if(!spot) return; live = {...(live||{}), thb:spot.thb, t:spot.t, src:'Binance'}; render(); }
+async function loadSpot(){
+  try{
+    const r = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=USDTTHB');
+    const v = parseFloat((await r.json()).price);
+    if(v>0){ spot = {thb:v, t:Date.now()}; applySpot(); }
+  }catch(e){}
 }
 async function loadLive(){
   try{
     const r = await fetch('https://open.er-api.com/v6/latest/USD');
     const j = await r.json();
-    live = { thb:j.rates.THB, mmk:j.rates.MMK, t:j.time_last_update_utc };
+    live = { thb:j.rates.THB, mmk:j.rates.MMK, t:j.time_last_update_utc, src:'er' };
+    if(spot) applySpot();
   }catch(e){
     toast('Live ဈေး ယူ၍မရပါ');
   }
@@ -245,6 +265,10 @@ async function refreshAll(){ await loadLive(); loadBinance(); }
 
 function saveLocal(){ localStorage.setItem(LS, JSON.stringify({thbmmk:rates.thbmmk,mmkthb:rates.mmkthb,updated:rates.updated})); }
 
+function fitOut(){
+  const el = $('#out'); let size = 32; el.style.fontSize = size+'px';
+  while(el.scrollWidth > el.clientWidth && size > 11){ size--; el.style.fontSize = size+'px'; }
+}
 function render(){
   const p = PAIRS[cur], r = getRate(cur);
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x.dataset.g===p.g));
@@ -261,6 +285,7 @@ function render(){
   const a = parse($('#amt').value);
   const res = p.calc(a, r);
   $('#out').textContent = fmt(res, p.dec) + ' ' + p.to;
+  fitOut();
   // compare with official
   let cmp = '';
   if(cbm && a && !p.live){
@@ -277,13 +302,13 @@ function render(){
     ['mmkthb','🇲🇲 MMK → 🇹🇭 THB','1 ဘတ်ယူရန် ကျပ်'+(bn?' · Binance':'')]
   ];
   const lrows = [
-    ['usdthb','🇺🇸 USD ⇄ 🇹🇭 THB','1 ဒေါ်လာ = ဘတ်',live?fmt(getRate('usdthb'),2):'...'],
+    ['usdthb','🇺🇸 USD ⇄ 🇹🇭 THB','1 ဒေါ်လာ = ဘတ်'+(live&&live.src==='Binance'?' · Binance live':''),live?fmt(getRate('usdthb'),3):'...'],
     ['cbm','🏦 မြန်မာဘဏ် (CBM)','1 ဘတ် = ကျပ်'+(cbm&&cbm.src!=='CBM'?' · ခန့်မှန်း':''),cbm?fmt(cbm.rate,2):'...']
   ];
   $('#ratesLive').innerHTML = lrows.map(([k,n,s,v])=>`
     <div class="rr"><div class="n">${n}<small>${s}</small></div><div class="v lv">${v}</div></div>`).join('');
   $('#liveT').textContent = '⏱ ' + (live ? fmtT(live.t) : '–');
-  $('#bdT').textContent = '⏱ ' + (bn ? fmtT(bn.t) + ' · Binance' : rates.updated ? fmtT(rates.updated) : '–');
+  $('#bdT').textContent = '⏱ ' + (bn ? fmtT(bn.t) + ' · Binance' : (rates.updated ? fmtT(rates.updated) : '–') + (bnErr ? ' · Binance ချိတ်မရ' : ''));
   $('#rates').innerHTML = rows.map(([k,n,s])=>`
     <div class="rr"><div class="n">${n}<small>${s}</small></div>
     ${editing?`<input data-k="${k}" inputmode="decimal" value="${rates[k]}">`:`<div class="v">${fmt(getRate(k),2)}</div>`}</div>`).join('');
@@ -328,7 +353,11 @@ $('#resetBtn').addEventListener('click', async ()=>{
   localStorage.removeItem(LS); editing=false; await loadRates(); render(); toast('မူလဈေးသို့ ပြန်ထားပြီး');
 });
 
-(async()=>{ await loadRates(); render(); refreshAll(); setInterval(refreshAll, 120000); })();
+(async()=>{
+  await loadRates(); render(); tickClock(); setInterval(tickClock, 1000);
+  loadSpot(); setInterval(loadSpot, 5000);
+  refreshAll(); setInterval(refreshAll, 120000);
+})();
 </script>
 </body>
 </html>
