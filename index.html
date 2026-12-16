@@ -3,156 +3,203 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
-<title>ငွေလဲနှုန်း – နယ်စပ်ပေါက်စျေး</title>
+<meta name="theme-color" content="#f2f3f8">
+<title>ငွေလဲနှုန်း – နယ်စပ်ပေါက်ဈေး</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b1220; --card:#121b2e; --card2:#18243b; --line:#25324d;
-  --txt:#eaf0ff; --mut:#8fa0c4; --acc:#ffb020; --acc2:#ff7a18;
-  --good:#2ee59d; --bad:#ff5d6c; --r:20px;
+  --bg:#f2f3f8; --surface:#ffffff; --sunk:#eceef6; --line:#dfe2ee;
+  --ink:#151a2d; --mut:#6a7189;
+  --thb:#5a3fc0; --mmk:#0d8f66; --usd:#2a6fdb;
+  --edge:#e8890c; --live:#14b87a; --bad:#d6435a;
+  --shadow:0 1px 2px rgba(21,26,45,.05),0 8px 24px -12px rgba(21,26,45,.18);
+  --num:"Bricolage Grotesque","Noto Sans Myanmar",system-ui,sans-serif;
+  --txt:"Noto Sans Myanmar","Bricolage Grotesque",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1020; --surface:#171a30; --sunk:#1e2240; --line:#2a2f52;
+    --ink:#eef0fb; --mut:#99a0c2;
+    --thb:#8d75f0; --mmk:#2bc592; --usd:#5c97f5;
+    --edge:#f5a03a; --live:#2bd896;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -12px rgba(0,0,0,.6);
+  }
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
 body{
-  font-family:"Noto Sans Myanmar","Inter",system-ui,sans-serif;
-  background:radial-gradient(1200px 600px at 50% -200px,#1b2a4d 0%,var(--bg) 60%) fixed;
-  color:var(--txt);min-height:100vh;padding:max(16px,env(safe-area-inset-top)) 14px 40px;line-height:1.6
+  font-family:var(--txt);color:var(--ink);background:var(--bg);line-height:1.65;
+  min-height:100vh;padding:max(18px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom));
 }
-.wrap{max-width:460px;margin:0 auto}
-header{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 14px}
-h1{font-size:20px;font-weight:700;display:flex;gap:8px;align-items:center}
-h1 small{display:block;font-size:12px;color:var(--mut);font-weight:400}
-.badge{font-size:11px;padding:3px 10px;border-radius:99px;background:#3a1d22;color:#ff9aa5;border:1px solid #5a2a31}
-.badge.ok{background:#12301f;color:#7ff0b8;border-color:#1f5a38}
+.wrap{max-width:440px;margin:0 auto;display:grid;gap:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--usd);outline-offset:2px}
 
-.tabs{margin-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:var(--card);padding:6px;border-radius:16px;border:1px solid var(--line)}
-.tab{border:0;background:transparent;color:var(--mut);font:inherit;font-size:12px;font-weight:700;padding:10px 2px;border-radius:12px;cursor:pointer;transition:.2s}
-.tab span{display:block;font-size:10px;font-weight:400;opacity:.8}
-.tab.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1100;box-shadow:0 6px 18px #ff7a1840}
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{position:relative;width:52px;height:30px;flex:none}
+.mark i{position:absolute;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 15px var(--num);font-style:normal}
+.mark i:first-child{left:0;background:var(--thb)}
+.mark i:last-child{right:0;background:var(--mmk);box-shadow:-3px 0 0 var(--bg)}
+.brand h1{font-size:19px;font-weight:700;line-height:1.2}
+.badge{font-size:11.5px;padding:3px 11px;border-radius:99px;background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);font-weight:500}
+.badge.ok{background:color-mix(in srgb,var(--live) 16%,transparent);color:var(--mmk)}
 
-.swapRow{display:flex;justify-content:center;margin:12px 0 -4px}
-.swap{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--acc);background:var(--card2);color:var(--acc);font-size:20px;cursor:pointer;transition:.3s}
-.swap:active{transform:rotate(180deg) scale(.92)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:14px}
-.rate-hero{text-align:center;padding:6px 0 2px}
-.rate-hero .lbl{font-size:12px;color:var(--mut)}
-.rate-hero .big{font-family:Inter,sans-serif;font-size:34px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(135deg,#ffd27a,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.rate-hero .sub{font-size:12px;color:var(--mut)}
+/* board */
+.board{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:16px 16px 14px}
+.bh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.bh h2{font-size:15px;font-weight:700}
+.clock{margin-top:2px;font-size:11.5px;color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.clock b{font:600 12px var(--num);color:var(--ink);font-variant-numeric:tabular-nums}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--live);animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{50%{opacity:.3}}
+.iconbtn{border:1px solid var(--line);background:var(--sunk);border-radius:10px;padding:5px 11px;font-size:12px;font-weight:500}
+.cols{display:grid;grid-template-columns:1fr 1px 1fr;gap:12px;margin-top:14px}
+.vr{background:var(--line)}
+.ct{font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--live);flex:none}
+.dot.e{background:var(--edge)}
+.tm{font-size:10.5px;color:var(--mut);line-height:1.4;margin:1px 0 8px;min-height:15px;font-variant-numeric:tabular-nums}
+.rt{padding:8px 0;border-top:1px dashed var(--line)}
+.rt:first-child{border-top:0;padding-top:2px}
+.rt .n{font-size:11.5px;color:var(--mut);line-height:1.35}
+.rt .v{font:700 22px/1.25 var(--num);letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.rt .v small{font:500 12px var(--txt);letter-spacing:0;color:var(--mut);margin-left:3px}
+.rt .v.l{color:var(--mmk)} .rt .v.e{color:var(--edge)}
+.rt input{width:100%;margin-top:3px;border:1.5px solid var(--edge);background:var(--sunk);color:var(--ink);border-radius:10px;padding:6px 10px;font:700 16px var(--num);outline:0}
+.editbar{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.editbar span{flex:1;font-size:11px;color:var(--mut)}
+.pri{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 
-label.f{display:block;font-size:12px;color:var(--mut);margin:14px 0 6px}
-.inp{display:flex;align-items:center;background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:0 14px;transition:.2s}
-.inp:focus-within{border-color:var(--acc)}
-.inp input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--txt);font:700 26px Inter,sans-serif;padding:14px 0}
-.inp .cur{font-size:13px;font-weight:700;color:var(--acc)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chip{border:1px solid var(--line);background:var(--card2);color:var(--mut);font:600 12px Inter,sans-serif;padding:6px 12px;border-radius:99px;cursor:pointer}
+/* segmented */
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--sunk);border-radius:16px;padding:4px}
+.seg button{position:relative;z-index:1;border:0;background:transparent;padding:10px 4px;font:700 14px var(--num);color:var(--mut);letter-spacing:.2px;transition:color .2s}
+.seg button.on{color:var(--ink)}
+.seg .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--surface);border-radius:12px;box-shadow:0 1px 3px rgba(21,26,45,.12);transition:transform .25s cubic-bezier(.3,.8,.3,1)}
+.seg[data-i="1"] .pill{transform:translateX(100%)}
+
+/* converter */
+.conv{display:grid;position:relative}
+.panel{border-radius:22px;padding:16px 18px 18px;position:relative;overflow:hidden}
+.from{background:var(--surface);box-shadow:var(--shadow);padding-bottom:14px}
+.cur{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.coin{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:700 15px var(--num);flex:none}
+.cur b{color:var(--ink);font-weight:700}
+.inp{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.inp input{flex:1;min-width:0;border:0;background:transparent;outline:0;color:var(--ink);font:800 40px/1.2 var(--num);letter-spacing:-1px;padding:2px 0}
+.inp input::placeholder{color:var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--sunk);padding:4px 12px;border-radius:99px;font:600 12.5px var(--num);color:var(--mut)}
 .chip:active{transform:scale(.95)}
 
-.result{margin-top:16px;border-radius:16px;padding:16px;background:linear-gradient(135deg,#17331f,#0f2418);border:1px solid #1f5a38}
-.result .lbl{font-size:12px;color:#7fcfa2}
-.result .val{font-family:Inter,sans-serif;font-size:32px;font-weight:800;color:var(--good);white-space:nowrap;overflow:hidden;flex:1;min-width:0}
-.result .row{display:flex;justify-content:space-between;align-items:end;gap:8px}
-.copy{flex-shrink:0;border:1px solid #1f5a38;background:#0d2216;color:#7ff0b8;font:inherit;font-size:12px;padding:6px 12px;border-radius:10px;cursor:pointer}
+.swapwrap{height:0;position:relative;z-index:3;display:flex;justify-content:center}
+.swap{position:absolute;top:-6px;width:48px;height:48px;border-radius:50%;border:5px solid var(--bg);background:var(--ink);color:var(--surface);display:grid;place-items:center;transition:transform .35s cubic-bezier(.3,.8,.3,1)}
+.swap svg{width:20px;height:20px}
+.swap:active{transform:rotate(180deg) scale(.92)}
 
-.cmp{margin-top:12px;font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.up{color:var(--good)} .down{color:var(--bad)}
-
-.sec-h{display:flex;justify-content:space-between;align-items:center}
-.sec-h h2{font-size:14px}
-.btn{border:1px solid var(--line);background:var(--card2);color:var(--txt);font:inherit;font-size:12px;padding:7px 12px;border-radius:10px;cursor:pointer}
-.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1100;border:0;font-weight:700}
-.rates{display:grid;gap:10px;margin-top:12px}
-.rr{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card2);padding:12px 14px;border-radius:14px}
-.rr .n{font-size:13px}.rr .n small{display:block;color:var(--mut);font-size:11px}
-.rr .v{font:700 16px Inter,sans-serif;color:var(--acc)}
-.rr input{width:110px;background:#0d1627;border:1.5px solid var(--acc);border-radius:10px;color:var(--txt);font:700 16px Inter,sans-serif;padding:8px 10px;text-align:right;outline:0}
-.grp{margin-top:14px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 8px var(--good)}
-.dot.bl{background:var(--acc);box-shadow:0 0 8px var(--acc)}
-.rr .v.lv{color:var(--good)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cols .grp{margin-top:12px;font-size:11px;white-space:nowrap}
-.cols .rates{gap:8px}
-.clock{margin-top:8px;font-size:11px;white-space:nowrap;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;justify-content:space-between;gap:8px;font-family:Inter,sans-serif}
-.clock b{color:var(--acc);font-variant-numeric:tabular-nums}
-.pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:6px;animation:pl 1.4s infinite}
-@keyframes pl{0%,100%{opacity:1}50%{opacity:.25}}
-.tm{font-size:10px;color:var(--mut);margin-top:2px;line-height:1.4;min-height:14px}
-.cols .rr{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px}
-.cols .rr .n{font-size:12px}
-.cols .rr .v{font-size:17px}
-.cols .rr input{width:100%;text-align:left}
-.note{margin-top:16px;font-size:11px;color:var(--mut);text-align:center;padding:0 10px}
+.to{margin-top:10px;color:#fff;padding-top:28px;
+  background:
+    repeating-radial-gradient(circle at 105% 120%,rgba(255,255,255,.11) 0 1px,transparent 1px 9px),
+    repeating-radial-gradient(circle at -8% -20%,rgba(255,255,255,.08) 0 1px,transparent 1px 11px),
+    linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));
+  box-shadow:0 14px 30px -14px var(--c)}
+.to .cur{color:rgba(255,255,255,.8)}
+.to .cur b{color:#fff}
+.to .coin{background:rgba(255,255,255,.2)}
+.res{display:flex;align-items:center;gap:10px;margin-top:8px}
+.res .val{flex:1;min-width:0;white-space:nowrap;overflow:hidden;font:800 40px/1.2 var(--num);letter-spacing:-1px}
+.copy{flex:none;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);color:#fff;border-radius:10px;padding:5px 13px;font-size:12px;font-weight:500}
+.rateline{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.22);font-size:12.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:rgba(255,255,255,.88)}
+.rateline b{font:700 13px var(--num);color:#fff}
+.cmp{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:2px 6px}
+.cmp:empty{display:none}
+.up{color:var(--mmk);font-weight:700} .down{color:var(--bad);font-weight:700}
+.note{font-size:11px;color:var(--mut);text-align:center;padding:0 12px;line-height:1.6}
 .hide{display:none!important}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#0d2216;color:#7ff0b8;border:1px solid #1f5a38;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--surface);padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>💱 <div>ငွေလဲနှုန်း<small id="updated">ဈေးနှုန်း ဖတ်နေသည်...</small></div></h1>
-    <span class="badge" id="badge">နယ်စပ်ပေါက်စျေး</span>
+
+  <header class="top">
+    <div class="brand">
+      <div class="mark"><i>฿</i><i>K</i></div>
+      <h1>ငွေလဲနှုန်း</h1>
+    </div>
+    <span class="badge" id="badge">နယ်စပ်ပေါက်ဈေး</span>
   </header>
 
-  <div class="card">
-    <div class="sec-h"><h2>📊 ယနေ့ဈေးနှုန်းများ</h2><button class="btn" id="editBtn">✏️ ပြင်မည်</button></div>
-    <div class="clock"><span><span class="pulse"></span>🕐 Asia/Bangkok (UTC+7)</span><b id="clock">--:--:--</b></div>
+  <section class="board" aria-label="ယနေ့ဈေးနှုန်းများ">
+    <div class="bh">
+      <div>
+        <h2>ယနေ့ဈေးနှုန်းများ</h2>
+        <div class="clock"><span class="pulse"></span>Asia/Bangkok (UTC+7) <b id="clock">--:--:--</b></div>
+      </div>
+      <button class="iconbtn" id="editBtn">ပြင်မည်</button>
+    </div>
     <div class="cols">
       <div>
-        <div class="grp"><span class="dot"></span>Live ဈေး</div>
-        <div class="tm" id="liveT">⏱ –</div>
-        <div class="rates" id="ratesLive"></div>
+        <div class="ct"><span class="dot"></span>Live ဈေး</div>
+        <div class="tm" id="liveT">–</div>
+        <div id="ratesLive"></div>
       </div>
+      <div class="vr"></div>
       <div>
-        <div class="grp"><span class="dot bl"></span>နယ်စပ်ပေါက်ဈေး</div>
-        <div class="tm" id="bdT">⏱ –</div>
-        <div class="rates" id="rates"></div>
+        <div class="ct"><span class="dot e"></span>နယ်စပ်ပေါက်ဈေး</div>
+        <div class="tm" id="bdT">–</div>
+        <div id="rates"></div>
       </div>
     </div>
-    <div class="hide" id="editNote" style="margin-top:10px;font-size:11px;color:var(--mut)">Binance မရတဲ့အခါ သုံးမယ့် ဈေးကို ပြင်နေသည်</div>
-    <div class="hide" id="editActions" style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
-      <button class="btn" id="resetBtn">မူလပြန်ထား</button>
-      <button class="btn pri" id="saveBtn">သိမ်းမည်</button>
+    <div class="editbar hide" id="editActions">
+      <span id="editNote"></span>
+      <button class="iconbtn" id="resetBtn">မူလပြန်ထား</button>
+      <button class="iconbtn pri" id="saveBtn">သိမ်းမည်</button>
     </div>
-  </div>
+  </section>
 
-  <div class="tabs" id="tabs">
-    <button class="tab on" data-g="thbmmk">🇹🇭 ⇄ 🇲🇲<span>THB ⇄ MMK</span></button>
-    <button class="tab" data-g="usdthb">🇺🇸 ⇄ 🇹🇭<span>USD ⇄ THB</span></button>
-  </div>
+  <nav class="seg" id="tabs" data-i="0">
+    <div class="pill"></div>
+    <button class="tab on" data-g="thbmmk">THB ⇄ MMK</button>
+    <button class="tab" data-g="usdthb">USD ⇄ THB</button>
+  </nav>
 
-  <div class="card">
-    <div class="rate-hero">
-      <div class="lbl" id="heroLbl"></div>
-      <div class="big" id="heroVal">–</div>
-      <div class="sub" id="heroSub"></div>
+  <main class="conv">
+    <div class="panel from" id="pFrom">
+      <div class="cur"><span class="coin" id="fromCoin">฿</span><span id="inLbl"></span></div>
+      <div class="inp"><input id="amt" type="text" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="ပမာဏ"></div>
+      <div class="chips" id="chips"></div>
     </div>
-
-    <label class="f" id="inLbl">ပမာဏ</label>
-    <div class="inp"><input id="amt" type="text" inputmode="decimal" placeholder="0" autocomplete="off"><span class="cur" id="inCur"></span></div>
-    <div class="chips" id="chips"></div>
-
-    <div class="swapRow"><button class="swap" id="swap" title="ပြောင်းပြန်">⇅</button></div>
-
-    <div class="result">
-      <div class="lbl" id="outLbl">ရရှိမည့်ငွေ</div>
-      <div class="row"><div class="val" id="out">0</div><button class="copy" id="copy">ကူးမည်</button></div>
+    <div class="swapwrap"><button class="swap" id="swap" aria-label="ဘက်ပြောင်းမည်">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 20l-4-4M7 20l4-4M17 20V4M17 4l-4 4M17 4l4 4"/></svg>
+    </button></div>
+    <div class="panel to" id="pTo">
+      <div class="cur"><span class="coin" id="toCoin">K</span><span id="outLbl"></span></div>
+      <div class="res"><div class="val" id="out">0</div><button class="copy" id="copy">ကူးမည်</button></div>
+      <div class="rateline"><span id="rl"></span><span id="rs"></span></div>
     </div>
-    <div class="cmp" id="cmp"></div>
-  </div>
+  </main>
+  <div class="cmp" id="cmp"></div>
 
-  <p class="note">ဈေးနှုန်းများသည် ရောင်း/ဝယ်သူ၊ အချိန်အလိုက် ပြောင်းလဲနိုင်သည်။ ကိုးကားရန်သာ ဖြစ်ပြီး အတည်ပြုဈေးအတွက် အရောင်းအဝယ်မလုပ်မီ ပြန်မေးပါ။</p>
+  <p class="note">ဈေးနှုန်းများသည် အချိန်အလိုက် ပြောင်းလဲနိုင်သည်။ ကိုးကားရန်သာ ဖြစ်ပြီး အရောင်းအဝယ်မလုပ်မီ ပြန်မေးပါ။</p>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 const $ = s => document.querySelector(s);
 const LS = 'mz_rates_v2';
 const DEFAULTS = { thbmmk: 120, mmkthb: 125, updated: null, source: 'default' };
-// ဈေးသုံးမျိုး: usdthb = 1 USD ဘယ်နှစ်ဘတ် | thbmmk = 1 ဘတ် ဘယ်နှစ်ကျပ် (ဘတ်ပေး၍ ကျပ်ယူ) | mmkthb = 1 ဘတ်ရဖို့ ကျပ်ဘယ်လောက်ပေးရ (ကျပ်ပေး၍ ဘတ်ယူ)
+const TZ = 'Asia/Bangkok';
+// Binance က browser ကနေ တိုက်ရိုက်ခေါ်တာ ပိတ်ထားတဲ့အတွက် Cloudflare Worker ကနေတစ်ဆင့် ခေါ်သည်
+const P2P_URL = 'https://binance-p2p.keekeego8.workers.dev';
 
+const SYM = {THB:'฿', MMK:'K', USD:'$'};
+const CLR = {THB:'--thb', MMK:'--mmk', USD:'--usd'};
 const PAIRS = {
   usdthb:{ from:'USD', to:'THB', fromN:'အမေရိကန်ဒေါ်လာ', toN:'ထိုင်းဘတ်', chips:[50,100,500,1000], dec:2,
     label:'1 ဒေါ်လာ =', unit:'ဘတ်', calc:(a,r)=>a*r, live:true, hd:3, g:'usdthb', opp:'thbusd' },
@@ -164,29 +211,23 @@ const PAIRS = {
     label:'1 ဘတ်ယူရန် ကျပ်', unit:'ကျပ်', calc:(a,r)=>a/r, g:'thbmmk', opp:'thbmmk' }
 };
 
-const getRate = k => k==='usdthb' ? (live?live.thb:0) : k==='thbusd' ? (live?1/live.thb:0) : (bn && bn[k]) ? bn[k] : rates[k];
-let cur = 'thbmmk', cbm = null, bn = null, rates = {...DEFAULTS}, live = null, editing = false;
+let cur='thbmmk', cbm=null, bn=null, bnErr=false, rates={...DEFAULTS}, live=null, spot=null, editing=false;
+const getRate = k => k==='usdthb' ? (live?live.thb:0) : k==='thbusd' ? (live?1/live.thb:0) : (bn&&bn[k]) ? bn[k] : rates[k];
 
 const fmt = (n,d=2) => isFinite(n) ? n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}) : '0';
-const TZ = 'Asia/Bangkok';
-const tickClock = () => { $('#clock').textContent = new Date().toLocaleString('en-GB',{timeZone:TZ,day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}); };
-const fmtT = d => { const x = new Date(d); return isNaN(x) ? '–' : x.toLocaleString('en-GB',{timeZone:TZ,day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}); };
+const fmtT = d => { const x=new Date(d); return isNaN(x)?'–':x.toLocaleString('en-GB',{timeZone:TZ,day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}); };
+const tickClock = () => { $('#clock').textContent = new Date().toLocaleTimeString('en-GB',{timeZone:TZ,hour12:false}); };
 const parse = s => parseFloat(String(s).replace(/[,\s]/g,'')) || 0;
 const toast = m => { const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1600); };
 
 async function loadRates(){
   let base = {...DEFAULTS};
-  try{
-    const r = await fetch('rates.json?t='+Date.now(), {cache:'no-store'});
-    if(r.ok){ const j = await r.json(); base = {...base, ...j, source:'shared'}; }
-  }catch(e){}
-  try{
-    const l = JSON.parse(localStorage.getItem(LS)||'null');
-    if(l) base = {...base, ...l, source:'local'};
-  }catch(e){}
+  try{ const r = await fetch('rates.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ base = {...base, ...(await r.json()), source:'shared'}; } }catch(e){}
+  try{ const l = JSON.parse(localStorage.getItem(LS)||'null'); if(l) base = {...base, ...l, source:'local'}; }catch(e){}
   rates = base;
 }
 
+/* မြန်မာဗဟိုဘဏ် (CBM) */
 function parseCBM(j){
   let base = j.base || j.base_currency || null, list = [];
   const src = j.rates || j.data || j;
@@ -197,9 +238,7 @@ function parseCBM(j){
     const q = (e.quote||e.currency||e.code||e.symbol||'').toUpperCase();
     const b = (e.base||base||'').toUpperCase();
     const v = parseFloat(e.rate ?? e.mid ?? e.value);
-    if(b) base = b;
-    if(e.date) date = e.date;
-    if(q && v>0) m[q] = v;
+    if(b) base = b; if(e.date) date = e.date; if(q && v>0) m[q] = v;
   });
   if(base) m[base] = 1;
   if(m.MMK && m.THB) return { mmkPerThb: m.MMK/m.THB, date };
@@ -213,10 +252,8 @@ async function loadCBM(){
   }catch(e){}
   if(live && live.mmk) cbm = {rate:live.mmk/live.thb, src:'ခန့်မှန်း', t:null};
 }
-// Binance P2P (USDT ကို ကြားခံထား၍ THB/MMK cross rate တွက်)
-// Binance က browser ကနေ တိုက်ရိုက်ခေါ်တာ ပိတ်ထားရင် Cloudflare Worker (worker.js) URL ကို ဒီမှာ ထည့်ပါ
-const P2P_URL = 'binance-p2p.keekeego8.workers.dev';
-let bnErr = false;
+
+/* Binance P2P (USDT ကြားခံ) */
 async function p2p(fiat, tradeType){
   const ctl = new AbortController(); const to = setTimeout(()=>ctl.abort(), 9000);
   try{
@@ -227,20 +264,18 @@ async function p2p(fiat, tradeType){
     const j = await r.json();
     const ps = (j.data||[]).map(x=>parseFloat(x.adv.price)).filter(v=>v>0).slice(0,5).sort((a,b)=>a-b);
     if(!ps.length) throw 0;
-    return ps[Math.floor(ps.length/2)]; // median of top 5
+    return ps[Math.floor(ps.length/2)];
   } finally { clearTimeout(to); }
 }
 async function loadBinance(){
   try{
     const [thbBuy, thbSell, mmkBuy, mmkSell] = await Promise.all([p2p('THB','BUY'),p2p('THB','SELL'),p2p('MMK','BUY'),p2p('MMK','SELL')]);
-    // THB→MMK: THB နဲ့ USDT ဝယ် (thbBuy) → USDT ရောင်း၍ MMK ရ (mmkSell)
-    // MMK→THB: MMK နဲ့ USDT ဝယ် (mmkBuy) → USDT ရောင်း၍ THB ရ (thbSell)
     bn = { thbmmk: mmkSell/thbBuy, mmkthb: mmkBuy/thbSell, t: new Date() }; bnErr = false;
   }catch(e){ bnErr = true; }
   render();
 }
-// USD/THB ကို Binance spot (USDT/THB) ကနေ စက္ကန့်တိုင်း update
-let spot = null;
+
+/* USD/THB – Binance spot ကို ၅ စက္ကန့်တစ်ခါ */
 function applySpot(){ if(!spot) return; live = {...(live||{}), thb:spot.thb, t:spot.t, src:'Binance'}; render(); }
 async function loadSpot(){
   try{
@@ -255,9 +290,7 @@ async function loadLive(){
     const j = await r.json();
     live = { thb:j.rates.THB, mmk:j.rates.MMK, t:j.time_last_update_utc, src:'er' };
     if(spot) applySpot();
-  }catch(e){
-    toast('Live ဈေး ယူ၍မရပါ');
-  }
+  }catch(e){ if(!spot) toast('Live ဈေး ယူ၍မရပါ'); }
   await loadCBM();
   render();
 }
@@ -266,64 +299,66 @@ async function refreshAll(){ await loadLive(); loadBinance(); }
 function saveLocal(){ localStorage.setItem(LS, JSON.stringify({thbmmk:rates.thbmmk,mmkthb:rates.mmkthb,updated:rates.updated})); }
 
 function fitOut(){
-  const el = $('#out'); let size = 32; el.style.fontSize = size+'px';
-  while(el.scrollWidth > el.clientWidth && size > 11){ size--; el.style.fontSize = size+'px'; }
+  const el = $('#out'); let size = 40; el.style.fontSize = size+'px';
+  while(el.scrollWidth > el.clientWidth && size > 12){ size--; el.style.fontSize = size+'px'; }
 }
+
 function render(){
   const p = PAIRS[cur], r = getRate(cur);
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x.dataset.g===p.g));
-  // hero
-  $('#heroLbl').textContent = p.label;
-  $('#heroVal').textContent = (r?fmt(r,p.hd||2):'–') + ' ' + p.unit;
-  $('#heroSub').textContent = p.live ? '🟢 Live ဈေး' : cur==='mmkthb' ? 'ကျပ်ပေး၍ ဘတ်ယူသည့်နှုန်း' : cur==='thbmmk' ? 'ဘတ်ပေး၍ ကျပ်ယူသည့်နှုန်း' : 'ဒေါ်လာရောင်းသည့်နှုန်း';
-  // input labels
-  $('#inLbl').textContent = `${p.fromN} (${p.from})`;
-  $('#inCur').textContent = p.from;
-  $('#outLbl').textContent = `ရရှိမည့် ${p.toN} (${p.to})`;
+  $('#tabs').dataset.i = p.g==='usdthb' ? 1 : 0;
+
+  // panels
+  $('#pFrom').style.setProperty('--c', `var(${CLR[p.from]})`);
+  $('#pTo').style.setProperty('--c', `var(${CLR[p.to]})`);
+  $('#fromCoin').textContent = SYM[p.from]; $('#toCoin').textContent = SYM[p.to];
+  $('#inLbl').innerHTML = `${p.fromN} <b>${p.from}</b>`;
+  $('#outLbl').innerHTML = `ရရှိမည့် ${p.toN} <b>${p.to}</b>`;
   $('#chips').innerHTML = p.chips.map(c=>`<button class="chip" data-v="${c}">${fmt(c,0)}</button>`).join('');
-  // compute
+
+  // result
   const a = parse($('#amt').value);
   const res = p.calc(a, r);
   $('#out').textContent = fmt(res, p.dec) + ' ' + p.to;
   fitOut();
-  // compare with official
+  $('#rl').innerHTML = `${p.label} <b>${r?fmt(r,p.hd||2):'–'} ${p.unit}</b>`;
+  $('#rs').textContent = p.live ? (live&&live.src==='Binance' ? 'Live · Binance' : 'Live ဈေး') : (bn ? 'နယ်စပ်ပေါက် · Binance' : 'နယ်စပ်ပေါက်ဈေး');
+
+  // compare with CBM
   let cmp = '';
   if(cbm && a && !p.live){
-    const offRate = cbm.rate;
-    const offRes = p.calc(a, offRate);
-    const diff = res - offRes, pct = offRes ? diff/offRes*100 : 0;
-    const good = diff>=0;
-    cmp = `<span>🏦 ဘဏ်ပေါက်ဈေး: ${fmt(offRes,p.dec)} ${p.to}</span><span class="${good?'up':'down'}">${good?'▲':'▼'} ${fmt(Math.abs(diff),p.dec)} ${p.to} (${pct>=0?'+':''}${pct.toFixed(1)}%)</span>`;
+    const offRes = p.calc(a, cbm.rate);
+    const diff = res - offRes, pct = offRes ? diff/offRes*100 : 0, good = diff>=0;
+    cmp = `<span>🏦 ဘဏ်ပေါက်ဈေး ${fmt(offRes,p.dec)} ${p.to}</span><span class="${good?'up':'down'}">${good?'▲':'▼'} ${fmt(Math.abs(diff),p.dec)} ${p.to} (${pct>=0?'+':''}${pct.toFixed(1)}%)</span>`;
   }
   $('#cmp').innerHTML = cmp;
-  // rates list
-  const rows = [
-    ['thbmmk','🇹🇭 THB → 🇲🇲 MMK','1 ဘတ် = ကျပ်'+(bn?' · Binance':'')],
-    ['mmkthb','🇲🇲 MMK → 🇹🇭 THB','1 ဘတ်ယူရန် ကျပ်'+(bn?' · Binance':'')]
-  ];
+
+  // board
   const lrows = [
-    ['usdthb','🇺🇸 USD ⇄ 🇹🇭 THB','1 ဒေါ်လာ = ဘတ်'+(live&&live.src==='Binance'?' · Binance live':''),live?fmt(getRate('usdthb'),3):'...'],
-    ['cbm','🏦 မြန်မာဘဏ် (CBM)','1 ဘတ် = ကျပ်'+(cbm&&cbm.src!=='CBM'?' · ခန့်မှန်း':''),cbm?fmt(cbm.rate,2):'...']
+    ['ဒေါ်လာ 1 USD'+(live&&live.src==='Binance'?' · Binance':''), live?fmt(getRate('usdthb'),3):'…', 'ဘတ်'],
+    ['ဘဏ်ပေါက်ဈေး CBM'+(cbm&&cbm.src!=='CBM'?' · ခန့်မှန်း':''), cbm?fmt(cbm.rate,2):'…', 'ကျပ်']
   ];
-  $('#ratesLive').innerHTML = lrows.map(([k,n,s,v])=>`
-    <div class="rr"><div class="n">${n}<small>${s}</small></div><div class="v lv">${v}</div></div>`).join('');
-  $('#liveT').textContent = '⏱ ' + (live ? fmtT(live.t) : '–');
-  $('#bdT').textContent = '⏱ ' + (bn ? fmtT(bn.t) + ' · Binance' : (rates.updated ? fmtT(rates.updated) : '–') + (bnErr ? ' · Binance ချိတ်မရ' : ''));
-  $('#rates').innerHTML = rows.map(([k,n,s])=>`
-    <div class="rr"><div class="n">${n}<small>${s}</small></div>
-    ${editing?`<input data-k="${k}" inputmode="decimal" value="${rates[k]}">`:`<div class="v">${fmt(getRate(k),2)}</div>`}</div>`).join('');
+  $('#ratesLive').innerHTML = lrows.map(([n,v,u])=>`<div class="rt"><div class="n">${n}</div><div class="v l">${v}<small>${u}</small></div></div>`).join('');
+  const rows = [
+    ['thbmmk','ဘတ်ရောင်း 1 THB'],
+    ['mmkthb','ဘတ်ဝယ် 1 THB']
+  ];
+  $('#rates').innerHTML = rows.map(([k,n])=>`<div class="rt"><div class="n">${n}</div>${
+    editing ? `<input data-k="${k}" inputmode="decimal" value="${rates[k]}" aria-label="${n}">` : `<div class="v e">${fmt(getRate(k),2)}<small>ကျပ်</small></div>`}</div>`).join('');
+  $('#liveT').textContent = live ? fmtT(live.t) : '–';
+  $('#bdT').textContent = bn ? fmtT(bn.t)+' · Binance' : (rates.updated ? fmtT(rates.updated) : '–') + (bnErr ? ' · Binance ချိတ်မရ' : '');
   $('#editActions').classList.toggle('hide', !editing);
-  $('#editNote').classList.toggle('hide', !editing || !bn);
-  $('#editBtn').textContent = editing ? '✖ ပိတ်မည်' : '✏️ ပြင်မည်';
-  // header
+  $('#editNote').textContent = bn ? 'Binance မရတဲ့အခါ သုံးမယ့်ဈေးကို ပြင်နေသည်' : 'ကိုယ်တိုင်ထည့်ထားသော နယ်စပ်ပေါက်ဈေး';
+  $('#editBtn').textContent = editing ? 'ပိတ်မည်' : 'ပြင်မည်';
+
+  // badge
   const b = $('#badge');
   if(bn){ b.textContent='Binance P2P'; b.className='badge ok'; }
   else if(rates.source==='default'){ b.textContent='မပြင်ရသေး'; b.className='badge'; }
-  else { b.textContent='မှောင်ခိုဈေး'; b.className='badge ok'; }
-  $('#updated').textContent = bn ? 'Binance P2P · '+bn.t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}) : rates.updated ? 'ပြင်ထားချိန် – ' + new Date(rates.updated).toLocaleString('my-MM',{dateStyle:'medium',timeStyle:'short'}) : 'ဈေးနှုန်းကို ပြင်ဆင်ပါ';
+  else { b.textContent='နယ်စပ်ပေါက်ဈေး'; b.className='badge ok'; }
 }
 
-// events
+/* events */
 $('#tabs').addEventListener('click', e=>{
   const t = e.target.closest('.tab'); if(!t) return;
   cur = t.dataset.g; $('#amt').value=''; render();
@@ -341,13 +376,13 @@ $('#chips').addEventListener('click', e=>{
 });
 $('#copy').addEventListener('click', ()=>{
   const v = $('#out').textContent;
-  (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('ကူးပြီးပါပြီ ✓')).catch(()=>toast(v));
+  (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('ကူးပြီးပါပြီ')).catch(()=>toast(v));
 });
 $('#editBtn').addEventListener('click', ()=>{ editing=!editing; render(); });
 $('#saveBtn').addEventListener('click', ()=>{
   document.querySelectorAll('#rates input').forEach(i=>{ const v=parse(i.value); if(v>0) rates[i.dataset.k]=v; });
   rates.updated = new Date().toISOString(); rates.source='local';
-  saveLocal(); editing=false; render(); toast('သိမ်းပြီးပါပြီ ✓');
+  saveLocal(); editing=false; render(); toast('သိမ်းပြီးပါပြီ');
 });
 $('#resetBtn').addEventListener('click', async ()=>{
   localStorage.removeItem(LS); editing=false; await loadRates(); render(); toast('မူလဈေးသို့ ပြန်ထားပြီး');
