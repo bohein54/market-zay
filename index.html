@@ -111,6 +111,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .to .coin{background:rgba(255,255,255,.2)}
 .res{display:flex;align-items:center;gap:10px;margin-top:8px}
 .res .val{flex:1;min-width:0;white-space:nowrap;overflow:hidden;font:800 40px/1.2 var(--num);letter-spacing:-1px}
+.words{margin-top:2px;font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.94);font-weight:500;min-height:0}
+.words:empty{display:none}
 .copy{flex:none;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);color:#fff;border-radius:10px;padding:5px 13px;font-size:12px;font-weight:500}
 .rateline{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.22);font-size:12.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:rgba(255,255,255,.88)}
 .rateline b{font:700 13px var(--num);color:#fff}
@@ -181,6 +183,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="panel to" id="pTo">
       <div class="cur"><span class="coin" id="toCoin">K</span><span id="outLbl"></span></div>
       <div class="res"><div class="val" id="out">0</div><button class="copy" id="copy">ကူးမည်</button></div>
+      <div class="words" id="words"></div>
       <div class="rateline"><span id="rl"></span><span id="rs"></span></div>
     </div>
   </main>
@@ -199,15 +202,32 @@ const TZ = 'Asia/Bangkok';
 const P2P_URL = 'https://binance-p2p.keekeego8.workers.dev';
 
 const SYM = {THB:'฿', MMK:'K', USD:'$'};
+const BM = {THB:'ဘတ်', MMK:'ကျပ်', USD:'ဒေါ်လာ'};
+const MD = s => String(s).replace(/\d/g, d => '၀၁၂၃၄၅၆၇၈၉'[d]);
+// ဥပမာ 120000 → "၁ သိန်း ၂ သောင်း ကျပ်"
+function mmWords(n, unit, dec){
+  if(!isFinite(n) || n<=0 || n>=1e12) return '';
+  let [ip, fp=''] = n.toFixed(dec).split('.');
+  fp = fp.replace(/0+$/,'');
+  let v = parseInt(ip,10); const parts = [];
+  for(const [u,name] of [[1e7,'ကုဋေ'],[1e5,'သိန်း'],[1e4,'သောင်း'],[1e3,'ထောင်'],[1e2,'ရာ'],[10,'ဆယ်']]){
+    const c = Math.floor(v/u);
+    if(c>0){ parts.push(MD(c)+' '+name); v -= c*u; }
+  }
+  if(v>0) parts.push(MD(v));
+  let t = parts.length ? parts.join(' ') : '၀';
+  if(fp) t += ' ဒသမ '+MD(fp);
+  return t+' '+unit;
+}
 const CLR = {THB:'--thb', MMK:'--mmk', USD:'--usd'};
 const PAIRS = {
   usdthb:{ from:'USD', to:'THB', fromN:'အမေရိကန်ဒေါ်လာ', toN:'ထိုင်းဘတ်', chips:[50,100,500,1000], dec:2,
     label:'1 ဒေါ်လာ =', unit:'ဘတ်', calc:(a,r)=>a*r, live:true, hd:3, g:'usdthb', opp:'thbusd' },
   thbusd:{ from:'THB', to:'USD', fromN:'ထိုင်းဘတ်', toN:'အမေရိကန်ဒေါ်လာ', chips:[100,500,1000,5000], dec:2,
     label:'1 ဘတ် =', unit:'ဒေါ်လာ', calc:(a,r)=>a*r, live:true, hd:4, g:'usdthb', opp:'usdthb' },
-  thbmmk:{ from:'THB', to:'MMK', fromN:'ထိုင်းဘတ်', toN:'မြန်မာကျပ်', chips:[1000,5000,10000,50000], dec:0,
+  thbmmk:{ from:'THB', to:'MMK', fromN:'ထိုင်းဘတ်', toN:'မြန်မာကျပ်', chips:[100,1000,5000,10000,50000], dec:0,
     label:'1 ဘတ် =', unit:'ကျပ်', calc:(a,r)=>a*r, g:'thbmmk', opp:'mmkthb' },
-  mmkthb:{ from:'MMK', to:'THB', fromN:'မြန်မာကျပ်', toN:'ထိုင်းဘတ်', chips:[100000,500000,1000000,5000000], dec:2,
+  mmkthb:{ from:'MMK', to:'THB', fromN:'မြန်မာကျပ်', toN:'ထိုင်းဘတ်', chips:[10000,50000,100000,500000,1000000,5000000], dec:2,
     label:'1 ဘတ်ယူရန် ကျပ်', unit:'ကျပ်', calc:(a,r)=>a/r, g:'thbmmk', opp:'thbmmk' }
 };
 
@@ -253,25 +273,36 @@ async function loadCBM(){
   if(live && live.mmk) cbm = {rate:live.mmk/live.thb, src:'ခန့်မှန်း', t:null};
 }
 
-/* Binance P2P (USDT ကြားခံ) */
+/* Binance P2P (USDT ကြားခံ) – Worker ကနေတစ်ဆင့် */
+let bnMsg = '';
+async function fetchT(url, opt={}){
+  const ctl = new AbortController(); const to = setTimeout(()=>ctl.abort(), 10000);
+  try{ return await fetch(url, {...opt, signal:ctl.signal}); } finally { clearTimeout(to); }
+}
+const why = e => e && e.name==='AbortError' ? 'အချိန်ကုန်' : (e && e.worker) ? e.message : (e instanceof TypeError ? 'Worker ကို ချိတ်မရ' : (e && e.message) || 'မသိ');
 async function p2p(fiat, tradeType){
-  const ctl = new AbortController(); const to = setTimeout(()=>ctl.abort(), 9000);
-  try{
-    const r = await fetch(P2P_URL,{
-      method:'POST', signal:ctl.signal, headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({fiat, page:1, rows:10, tradeType, asset:'USDT', countries:[], proMerchantAds:false, shieldMerchantAds:false, publisherType:null, payTypes:[], classifies:['mass','profession']})
-    });
-    const j = await r.json();
-    const ps = (j.data||[]).map(x=>parseFloat(x.adv.price)).filter(v=>v>0).slice(0,5).sort((a,b)=>a-b);
-    if(!ps.length) throw 0;
-    return ps[Math.floor(ps.length/2)];
-  } finally { clearTimeout(to); }
+  const r = await fetchT(P2P_URL,{
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({fiat, page:1, rows:10, tradeType, asset:'USDT', countries:[], proMerchantAds:false, shieldMerchantAds:false, publisherType:null, payTypes:[], classifies:['mass','profession']})
+  });
+  if(!r.ok) throw new Error(fiat+' HTTP '+r.status);
+  const j = await r.json();
+  const ps = (j.data||[]).map(x=>parseFloat(x.adv.price)).filter(v=>v>0).slice(0,5).sort((a,b)=>a-b);
+  if(!ps.length) throw new Error(fiat+' ကြော်ငြာမတွေ့');
+  return ps[Math.floor(ps.length/2)];
 }
 async function loadBinance(){
+  let errA;
+  try{
+    const r = await fetchT(P2P_URL+'?calc=1');
+    let j; try{ j = await r.json(); }catch(e){ throw new Error('HTTP '+r.status); }
+    if(!j.ok){ const e = new Error(j.error || ('HTTP '+r.status)); e.worker = true; throw e; }
+    bn = { thbmmk:j.thbmmk, mmkthb:j.mmkthb, t:new Date(j.t||Date.now()) }; bnErr = false; bnMsg=''; render(); return;
+  }catch(e){ errA = e; }
   try{
     const [thbBuy, thbSell, mmkBuy, mmkSell] = await Promise.all([p2p('THB','BUY'),p2p('THB','SELL'),p2p('MMK','BUY'),p2p('MMK','SELL')]);
-    bn = { thbmmk: mmkSell/thbBuy, mmkthb: mmkBuy/thbSell, t: new Date() }; bnErr = false;
-  }catch(e){ bnErr = true; }
+    bn = { thbmmk: mmkSell/thbBuy, mmkthb: mmkBuy/thbSell, t: new Date() }; bnErr = false; bnMsg=''; 
+  }catch(e){ bnErr = true; bnMsg = why(errA && errA.worker ? errA : e); }
   render();
 }
 
@@ -319,8 +350,9 @@ function render(){
   // result
   const a = parse($('#amt').value);
   const res = p.calc(a, r);
-  $('#out').textContent = fmt(res, p.dec) + ' ' + p.to;
+  $('#out').textContent = fmt(res, p.dec) + ' ' + BM[p.to];
   fitOut();
+  $('#words').textContent = mmWords(res, BM[p.to], p.dec);
   $('#rl').innerHTML = `${p.label} <b>${r?fmt(r,p.hd||2):'–'} ${p.unit}</b>`;
   $('#rs').textContent = p.live ? (live&&live.src==='Binance' ? 'Live · Binance' : 'Live ဈေး') : (bn ? 'နယ်စပ်ပေါက် · Binance' : 'နယ်စပ်ပေါက်ဈေး');
 
@@ -346,7 +378,7 @@ function render(){
   $('#rates').innerHTML = rows.map(([k,n])=>`<div class="rt"><div class="n">${n}</div>${
     editing ? `<input data-k="${k}" inputmode="decimal" value="${rates[k]}" aria-label="${n}">` : `<div class="v e">${fmt(getRate(k),2)}<small>ကျပ်</small></div>`}</div>`).join('');
   $('#liveT').textContent = live ? fmtT(live.t) : '–';
-  $('#bdT').textContent = bn ? fmtT(bn.t)+' · Binance' : (rates.updated ? fmtT(rates.updated) : '–') + (bnErr ? ' · Binance ချိတ်မရ' : '');
+  $('#bdT').textContent = bn ? fmtT(bn.t)+' · Binance' : (rates.updated ? fmtT(rates.updated) : '–') + (bnErr ? ' · Binance ချိတ်မရ'+(bnMsg?' ('+bnMsg+')':'') : '');
   $('#editActions').classList.toggle('hide', !editing);
   $('#editNote').textContent = bn ? 'Binance မရတဲ့အခါ သုံးမယ့်ဈေးကို ပြင်နေသည်' : 'ကိုယ်တိုင်ထည့်ထားသော နယ်စပ်ပေါက်ဈေး';
   $('#editBtn').textContent = editing ? 'ပိတ်မည်' : 'ပြင်မည်';
