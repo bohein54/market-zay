@@ -3,125 +3,142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#f2f3f8">
-<title>ငွေလဲနှုန်း – နယ်စပ်ပေါက်ဈေး</title>
+<meta name="theme-color" content="#f4f5f7">
+<title>ငွေလဲနှုန်း – ဘတ် ကျပ် ဒေါ်လာ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+Myanmar:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f2f3f8; --surface:#ffffff; --sunk:#eceef6; --line:#dfe2ee;
-  --ink:#151a2d; --mut:#6a7189;
-  --thb:#5a3fc0; --mmk:#0d8f66; --usd:#2a6fdb;
-  --edge:#e8890c; --live:#14b87a; --bad:#d6435a;
-  --shadow:0 1px 2px rgba(21,26,45,.05),0 8px 24px -12px rgba(21,26,45,.18);
-  --num:"Bricolage Grotesque","Noto Sans Myanmar",system-ui,sans-serif;
-  --txt:"Noto Sans Myanmar","Bricolage Grotesque",system-ui,sans-serif;
+  --bg:#f4f5f7; --card:#ffffff; --ink:#15181e; --mut:#7b8190; --line:#e6e8ed; --acc:#2f6bff; --accsoft:#e8efff;
+  --res:#15181e; --resink:#ffffff; --good:#12a566; --bad:#e0394f;
+  --num:"Inter","Noto Sans Myanmar",system-ui,sans-serif; --txt:"Noto Sans Myanmar",system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0e1020; --surface:#171a30; --sunk:#1e2240; --line:#2a2f52;
-    --ink:#eef0fb; --mut:#99a0c2;
-    --thb:#8d75f0; --mmk:#2bc592; --usd:#5c97f5;
-    --edge:#f5a03a; --live:#2bd896;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -12px rgba(0,0,0,.6);
-  }
-}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f13;--card:#171a20;--ink:#eef0f4;--mut:#8b92a1;--line:#272b34;--acc:#6b95ff;--accsoft:#1d2a4a;--res:#2f6bff;--resink:#fff;--good:#3be39a;--bad:#ff7285}}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{
-  font-family:var(--txt);color:var(--ink);background:var(--bg);line-height:1.65;
-  min-height:100vh;padding:max(18px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom));
-}
-.wrap{max-width:440px;margin:0 auto;display:grid;gap:14px}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--usd);outline-offset:2px}
-
-/* header */
-.top{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 0}
-.brand{display:flex;align-items:center;gap:12px}
-.mark{position:relative;width:52px;height:30px;flex:none}
-.mark i{position:absolute;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 15px var(--num);font-style:normal}
-.mark i:first-child{left:0;background:var(--thb)}
-.mark i:last-child{right:0;background:var(--mmk);box-shadow:-3px 0 0 var(--bg)}
-.brand h1{font-size:19px;font-weight:700;line-height:1.2}
-.badge{font-size:11.5px;padding:3px 11px;border-radius:99px;background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);font-weight:500}
-.badge.ok{background:color-mix(in srgb,var(--live) 16%,transparent);color:var(--mmk)}
-
-/* board */
-.board{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:16px 16px 14px}
-.bh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.bh h2{font-size:15px;font-weight:700}
-.clock{margin-top:2px;font-size:11.5px;color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap}
-.clock b{font:600 12px var(--num);color:var(--ink);font-variant-numeric:tabular-nums}
-.pulse{width:7px;height:7px;border-radius:50%;background:var(--live);animation:pl 1.6s ease-in-out infinite}
-@keyframes pl{50%{opacity:.3}}
-.iconbtn{border:1px solid var(--line);background:var(--sunk);border-radius:10px;padding:5px 11px;font-size:12px;font-weight:500}
-.cols{display:grid;grid-template-columns:1fr 1px 1fr;gap:12px;margin-top:14px}
-.vr{background:var(--line)}
-.ct{font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:6px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--live);flex:none}
-.dot.e{background:var(--edge)}
-.tm{font-size:10.5px;color:var(--mut);line-height:1.4;margin:1px 0 8px;min-height:15px;font-variant-numeric:tabular-nums}
-.rt{padding:8px 0;border-top:1px dashed var(--line)}
-.rt:first-child{border-top:0;padding-top:2px}
-.rt .n{font-size:11.5px;color:var(--mut);line-height:1.35}
-.rt .v{font:700 22px/1.25 var(--num);letter-spacing:-.4px;font-variant-numeric:tabular-nums}
-.rt .v small{font:500 12px var(--txt);letter-spacing:0;color:var(--mut);margin-left:3px}
-.rt .v.l{color:var(--mmk)} .rt .v.e{color:var(--edge)}
-.rt input{width:100%;margin-top:3px;border:1.5px solid var(--edge);background:var(--sunk);color:var(--ink);border-radius:10px;padding:6px 10px;font:700 16px var(--num);outline:0}
-.editbar{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
-.editbar span{flex:1;font-size:11px;color:var(--mut)}
-.pri{background:var(--ink);color:var(--surface);border-color:var(--ink)}
-
-/* segmented */
-.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--sunk);border-radius:16px;padding:4px}
-.seg button{position:relative;z-index:1;border:0;background:transparent;padding:10px 4px;font:700 14px var(--num);color:var(--mut);letter-spacing:.2px;transition:color .2s}
-.seg button.on{color:var(--ink)}
-.seg .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--surface);border-radius:12px;box-shadow:0 1px 3px rgba(21,26,45,.12);transition:transform .25s cubic-bezier(.3,.8,.3,1)}
-.seg[data-i="1"] .pill{transform:translateX(100%)}
-
-/* converter */
-.conv{display:grid;position:relative}
-.panel{border-radius:22px;padding:16px 18px 18px;position:relative;overflow:hidden}
-.from{background:var(--surface);box-shadow:var(--shadow);padding-bottom:14px}
-.cur{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
-.coin{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:700 15px var(--num);flex:none}
-.cur b{color:var(--ink);font-weight:700}
-.inp{display:flex;align-items:baseline;gap:8px;margin-top:8px}
-.inp input{flex:1;min-width:0;border:0;background:transparent;outline:0;color:var(--ink);font:800 40px/1.2 var(--num);letter-spacing:-1px;padding:2px 0}
-.inp input::placeholder{color:var(--line)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.chip{border:1px solid var(--line);background:var(--sunk);padding:4px 12px;border-radius:99px;font:600 12.5px var(--num);color:var(--mut)}
-.chip:active{transform:scale(.95)}
-
-.swapwrap{height:0;position:relative;z-index:3;display:flex;justify-content:center}
-.swap{position:absolute;top:-6px;width:48px;height:48px;border-radius:50%;border:5px solid var(--bg);background:var(--ink);color:var(--surface);display:grid;place-items:center;transition:transform .35s cubic-bezier(.3,.8,.3,1)}
-.swap svg{width:20px;height:20px}
-.swap:active{transform:rotate(180deg) scale(.92)}
-
-.to{margin-top:10px;color:#fff;padding-top:28px;
-  background:
-    repeating-radial-gradient(circle at 105% 120%,rgba(255,255,255,.11) 0 1px,transparent 1px 9px),
-    repeating-radial-gradient(circle at -8% -20%,rgba(255,255,255,.08) 0 1px,transparent 1px 11px),
-    linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));
-  box-shadow:0 14px 30px -14px var(--c)}
-.to .cur{color:rgba(255,255,255,.8)}
-.to .cur b{color:#fff}
-.to .coin{background:rgba(255,255,255,.2)}
-.res{display:flex;align-items:center;gap:10px;margin-top:8px}
-.res .val{flex:1;min-width:0;white-space:nowrap;overflow:hidden;font:800 40px/1.2 var(--num);letter-spacing:-1px}
-.words{margin-top:2px;font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.94);font-weight:500;min-height:0}
-.words:empty{display:none}
-.copy{flex:none;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);color:#fff;border-radius:10px;padding:5px 13px;font-size:12px;font-weight:500}
-.rateline{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.22);font-size:12.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:rgba(255,255,255,.88)}
-.rateline b{font:700 13px var(--num);color:#fff}
-.cmp{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:2px 6px}
-.cmp:empty{display:none}
-.up{color:var(--mmk);font-weight:700} .down{color:var(--bad);font-weight:700}
-.note{font-size:11px;color:var(--mut);text-align:center;padding:0 12px;line-height:1.6}
+body{font-family:var(--txt);font-weight:400;color:var(--ink);line-height:1.6;min-height:100vh;background:var(--bg);padding:max(18px,env(safe-area-inset-top)) 16px max(48px,env(safe-area-inset-bottom))}
+.wrap{max-width:400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.wrap>*{min-width:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .hide{display:none!important}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--surface);padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.box{background:var(--card);border-radius:22px;box-shadow:0 1px 2px rgba(20,24,30,.05),0 8px 24px rgba(20,24,30,.05)}
+.btn{background:var(--accsoft);color:var(--acc);border-radius:99px;padding:5px 16px;font-size:13px;font-weight:700}
+.btn.sun{background:var(--acc);color:#fff}
+.btn.coral{background:#fde7ea;color:var(--bad)}
+.btn.sm{padding:2px 13px;font-size:12px}
+.btn:active{opacity:.7}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding:2px 4px}
+.logo b{font-size:20px;font-weight:800;letter-spacing:-.2px}
+.logo span{display:none}
+.clock{text-align:right;line-height:1.3}
+.clock b{font:600 14px var(--num);font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:6px}
+.clock small{display:block;font-size:11px;color:var(--mut)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--good);animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{50%{opacity:.25}}
+
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--line);border-radius:16px;padding:4px;gap:4px}
+.tab{padding:8px 0;border-radius:12px;font:600 13px var(--num);color:var(--mut);transition:.2s}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+
+.conv{display:grid;grid-template-columns:minmax(0,1fr);gap:0;position:relative}
+.panel{padding:14px 18px}
+.from{border-radius:22px 22px 0 0}
+.pl{font-size:13px;color:var(--mut);font-weight:500}
+.coin{display:none}
+.inp input{width:100%;border:0;background:transparent;outline:0;color:var(--ink);font:600 32px/1.3 var(--num);letter-spacing:-1px;padding:0;margin-top:2px}
+.inp input::placeholder{color:var(--mut);opacity:.35}
+.hint{font-size:12.5px;color:var(--mut)}
+.hint:empty{display:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{background:var(--bg);border-radius:99px;padding:0 14px;font:600 12.5px/28px var(--num);color:var(--ink)}
+.chip:active{background:var(--line)}
+.to{background:var(--res);color:var(--resink);border-radius:0 0 22px 22px;position:relative;padding-top:30px}
+.to .pl{color:rgba(255,255,255,.7)}
+.swapwrap{position:absolute;left:0;right:0;top:-22px;display:flex;justify-content:center;z-index:5;height:0}
+.swap{width:44px;height:44px;border-radius:50%;background:var(--card);color:var(--acc);box-shadow:0 2px 10px rgba(0,0,0,.18);display:grid;place-items:center;transition:transform .35s}
+.swap svg{width:20px;height:20px}
+.swap:active{transform:rotate(180deg)}
+.val{display:flex;align-items:baseline;gap:8px;margin-top:2px;font:600 30px/1.4 var(--num);letter-spacing:-1px}
+.val input{flex:1;min-width:0;border:0;background:transparent;outline:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0}
+.val span{font:500 15px var(--txt);opacity:.8;letter-spacing:0;flex:none}
+.words{font-size:14px;opacity:.9;line-height:1.7}
+.words:empty{display:none}
+.rateline{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2);font-size:12.5px;display:grid;gap:2px;opacity:.9}
+.rateline div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rateline b{font-weight:700}
+.rateline .dl{opacity:.75;font-size:12px}
+.acts{display:flex;gap:10px;margin-top:14px}
+.acts .btn{flex:1;padding:8px 0;background:rgba(255,255,255,.16);color:#fff}
+.acts .btn.sun{background:#fff;color:#15181e}
+.art{position:absolute;right:14px;top:14px;width:110px;height:60px;opacity:.28;pointer-events:none;transform:rotate(-4deg)}
+.art svg{width:100%;height:100%}
+.cmp{font-size:12.5px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 6px}
+.cmp:empty{display:none}
+.up{color:var(--good);font-weight:700} .down{color:var(--bad);font-weight:700}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{padding:14px 16px 12px;min-width:0}
+.tile h2{font-size:12.5px;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:6px}
+.tile h2 i{width:7px;height:7px;border-radius:50%;background:var(--good)}
+.tile.edge h2 i{background:#f5a524}
+.tile time{display:block;font-size:11px;color:var(--mut);min-height:16px}
+.rt{padding:6px 0 0}
+.rt .n{font-size:11.5px;color:var(--mut)}
+.rt .v{font:700 18px/1.4 var(--num);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.rt .v small{font:500 11px var(--txt);color:var(--mut);margin-left:4px;letter-spacing:0}
+.fu,.fd{animation:fl .9s ease-out;border-radius:6px}
+.fu{--f:rgba(18,165,102,.3)} .fd{--f:rgba(224,57,79,.3)}
+@keyframes fl{0%{background:var(--f)}100%{background:transparent}}
+.spark{width:100%;height:24px;display:block}
+.tr{font:600 11px var(--txt)}
+.src{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--accsoft);color:var(--acc);border-radius:99px;padding:0 10px;font-size:11px;font-weight:600;margin-top:8px}
+.extra{display:none}
+.topr{display:flex;align-items:center;gap:12px}
+.shopbtn{height:40px;padding:0 12px;border-radius:14px;background:var(--card);box-shadow:0 1px 2px rgba(20,24,30,.08),0 4px 14px rgba(20,24,30,.08);font-size:18px;display:flex;align-items:center;gap:5px}
+.shopbtn span{font:700 11px var(--num);background:var(--acc);color:#fff;border-radius:99px;padding:0 7px;line-height:18px}
+.sheet.top{align-items:flex-start}
+.sb.pop{border-radius:0 0 26px 26px;padding-top:max(16px,env(safe-area-inset-top));animation:dn .22s ease-out}
+@keyframes dn{from{transform:translateY(-16px);opacity:0}}
+.sb.pop .shops-h,.sb.pop .sh-h{margin-top:0}
+
+.shops{padding:16px}
+.sh-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sh-h h3{font-size:15px;font-weight:700;line-height:1.4}
+.sh-h small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+.slist{display:grid;gap:8px;margin-top:12px}
+.shop{position:relative;text-align:left;width:100%;background:var(--bg);border:2px solid transparent;border-radius:16px;padding:10px 14px;display:grid;gap:1px}
+.shop.sel{border-color:var(--acc);background:var(--accsoft)}
+.shop .nm{font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-right:48px}
+.shop .rt2{font-size:12px;color:var(--mut)}
+.shop .rs{font:700 17px var(--num);letter-spacing:-.3px}
+.shop .rs small{font:500 11px var(--txt);color:var(--mut);margin-left:4px}
+.tag{font-size:10.5px;font-weight:700;border-radius:99px;padding:0 8px;background:var(--accsoft);color:var(--acc)}
+.tag.g{background:#dcf6e9;color:#0b8a54}
+.shop .ed{position:absolute;right:10px;top:8px}
+.empty{font-size:13px;color:var(--mut);padding:6px 2px}
+
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.scrim{position:absolute;inset:0;background:rgba(10,12,16,.5)}
+.sb{position:relative;width:100%;max-width:400px;max-height:92vh;overflow:auto;background:var(--card);border-radius:26px 26px 0 0;padding:18px 18px max(24px,env(safe-area-inset-bottom));display:grid;gap:12px}
+.sb h3{font-size:17px;font-weight:700}
+.sb .row{display:flex;justify-content:space-between;align-items:center}
+.sb textarea,.sb input[type=text]{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 12px;font-size:14px;outline:0}
+.sb textarea{resize:vertical;font-size:13px;line-height:1.5}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f2 label,.f1{display:grid;gap:3px;font-size:12.5px;font-weight:700}
+.f2 small,.f1 small{font-weight:400;color:var(--mut);font-size:11px;line-height:1.4}
+.f2 input,.f1 input{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:7px 12px;font:600 18px var(--num);outline:0}
+.prev{font-size:12.5px;background:var(--accsoft);color:var(--acc);border-radius:12px;padding:8px 12px;line-height:1.7}
+.brow{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.note{font-size:11.5px;color:var(--mut);text-align:center;padding:0 10px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:40}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -130,124 +147,230 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="wrap">
 
   <header class="top">
-    <div class="brand">
-      <div class="mark"><i>฿</i><i>K</i></div>
-      <h1>ငွေလဲနှုန်း</h1>
-    </div>
-    <span class="badge" id="badge">နယ်စပ်ပေါက်ဈေး</span>
+    <div class="logo"><b>ငွေလဲနှုန်း</b></div>
+    <div class="topr"><button class="shopbtn hide" id="shopBtn" aria-label="ဆိုင်ဈေး">🏪<span id="shopCnt"></span></button>
+    <div class="clock"><b><i class="pulse"></i><span id="clock">--:--:--</span></b><small id="tzl"></small></div></div>
   </header>
 
-  <section class="board" aria-label="ယနေ့ဈေးနှုန်းများ">
-    <div class="bh">
-      <div>
-        <h2>ယနေ့ဈေးနှုန်းများ</h2>
-        <div class="clock"><span class="pulse"></span>Asia/Bangkok (UTC+7) <b id="clock">--:--:--</b></div>
-      </div>
-      <button class="iconbtn" id="editBtn">ပြင်မည်</button>
-    </div>
-    <div class="cols">
-      <div>
-        <div class="ct"><span class="dot"></span>Live ဈေး</div>
-        <div class="tm" id="liveT">–</div>
-        <div id="ratesLive"></div>
-      </div>
-      <div class="vr"></div>
-      <div>
-        <div class="ct"><span class="dot e"></span>နယ်စပ်ပေါက်ဈေး</div>
-        <div class="tm" id="bdT">–</div>
-        <div id="rates"></div>
-      </div>
-    </div>
-    <div class="editbar hide" id="editActions">
-      <span id="editNote"></span>
-      <button class="iconbtn" id="resetBtn">မူလပြန်ထား</button>
-      <button class="iconbtn pri" id="saveBtn">သိမ်းမည်</button>
-    </div>
+  <section class="tiles" aria-label="ယနေ့ဈေးနှုန်းများ">
+    <article class="box tile live">
+      <h2><i></i>Live ဈေး</h2>
+      <time id="liveT">–</time>
+      <div id="ratesLive"></div>
+    </article>
+    <article class="box tile edge">
+      <h2><i></i>နယ်စပ်ပေါက်ဈေး</h2>
+      <time id="bdT">–</time>
+      <div id="rates"></div>
+    </article>
   </section>
 
-  <nav class="seg" id="tabs" data-i="0">
-    <div class="pill"></div>
+  <nav class="tabs" id="tabs">
     <button class="tab on" data-g="thbmmk">THB ⇄ MMK</button>
     <button class="tab" data-g="usdthb">USD ⇄ THB</button>
+    <button class="tab" data-g="usdmmk">USD ⇄ MMK</button>
   </nav>
 
   <main class="conv">
-    <div class="panel from" id="pFrom">
-      <div class="cur"><span class="coin" id="fromCoin">฿</span><span id="inLbl"></span></div>
+    <div class="box panel from" id="pFrom">
+      <div class="pl"><span class="coin" id="fromCoin">฿</span><span id="inLbl"></span></div>
       <div class="inp"><input id="amt" type="text" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="ပမာဏ"></div>
+      <div class="hint" id="hint"></div>
       <div class="chips" id="chips"></div>
     </div>
-    <div class="swapwrap"><button class="swap" id="swap" aria-label="ဘက်ပြောင်းမည်">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 20l-4-4M7 20l4-4M17 20V4M17 4l-4 4M17 4l4 4"/></svg>
+    <div class="box panel to" id="pTo">
+      <div class="art" id="art" aria-hidden="true"></div>
+<div class="swapwrap"><button class="swap" id="swap" aria-label="ဘက်ပြောင်းမည်">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 20l-4-4M7 20l4-4M17 20V4M17 4l-4 4M17 4l4 4"/></svg>
     </button></div>
-    <div class="panel to" id="pTo">
-      <div class="cur"><span class="coin" id="toCoin">K</span><span id="outLbl"></span></div>
-      <div class="res"><div class="val" id="out">0</div><button class="copy" id="copy">ကူးမည်</button></div>
+
+      <div class="pl"><span class="coin" id="toCoin">K</span><span id="outLbl"></span></div>
+      <div class="res val"><input id="out" type="text" inputmode="decimal" value="0" autocomplete="off" aria-label="ရမည့်ငွေ"><span id="outUnit"></span></div>
       <div class="words" id="words"></div>
-      <div class="rateline"><span id="rl"></span><span id="rs"></span></div>
+      <div class="rateline">
+        <div><span id="rl"></span><span id="rs"></span></div>
+        <div class="dl" id="dl"></div>
+      </div>
+      <div class="acts">
+        <button class="btn" id="copy">ကူးမည်</button>
+        <button class="btn sun" id="share">မျှဝေမည်</button>
+      </div>
     </div>
   </main>
   <div class="cmp" id="cmp"></div>
 
+
+  <div class="brow" style="justify-content:center"><button class="btn sm hide" id="install">📲 App အဖြစ် သုံးမည်</button></div>
   <p class="note">ဈေးနှုန်းများသည် အချိန်အလိုက် ပြောင်းလဲနိုင်သည်။ ကိုးကားရန်သာ ဖြစ်ပြီး အရောင်းအဝယ်မလုပ်မီ ပြန်မေးပါ။</p>
+</div>
+
+<div class="sheet top hide" id="shopPop">
+  <div class="scrim" id="shopScrim"></div>
+  <div class="sb pop" role="dialog" aria-label="ဆိုင်ဈေး နှိုင်းယှဉ်">
+    <div class="sh-h">
+      <h3>ဆိုင်ဈေး နှိုင်းယှဉ်<small id="shopSub"></small></h3>
+      <button class="btn sun sm" id="addShop">+ ဆိုင်ထည့်</button>
+    </div>
+    <div class="slist" id="slist"></div>
+      <button class="btn sm" id="closePop" style="justify-self:center">ပိတ်မည်</button>
+  </div>
+</div>
+<div class="sheet hide" id="sheet">
+  <div class="scrim" id="scrim"></div>
+  <div class="sb" role="dialog" aria-label="ဆိုင်ဈေး ထည့်ရန်">
+    <div class="row"><h3 id="sheetT">ဆိုင်ဈေး ထည့်ရန်</h3><button class="btn sm" id="closeSheet">ပိတ်မည်</button></div>
+    <textarea id="paste" rows="4" placeholder="ဆိုင်ရဲ့ ပို့စ်ကို ဒီမှာ paste လုပ်ပါ&#10;(Buy THB 645 B -> 1သိန်း Ks ...)"></textarea>
+    <button class="btn sm" id="parseBtn" style="justify-self:start">ပို့စ်ကနေ ဖတ်မည်</button>
+    <label class="f1">ဆိုင်နာမည်<input type="text" id="inName" placeholder="ဥပမာ - Pann Ei Nyein"></label>
+    <div class="f2">
+      <label>ဘတ်ရောင်း<small>ကျပ် ၁ သိန်း ရဖို့ ပေးရမယ့် ဘတ်</small><input id="inSell" inputmode="decimal" placeholder="000"></label>
+      <label>ဘတ်ဝယ်<small>ကျပ် ၁ သိန်းနဲ့ ရမယ့် ဘတ်</small><input id="inBuy" inputmode="decimal" placeholder="000"></label>
+    </div>
+    <label class="f1">ဒေါ်လာ ၁ ခု = ကျပ် (မရှိရင် ကျော်ပါ)<input id="inUsd" inputmode="decimal" placeholder="000"></label>
+    <div class="prev" id="efPrev">ဘတ်ဈေး နှစ်ခု ထည့်ပါ</div>
+    <div class="brow">
+      <button class="btn coral hide" id="delShop">ဖျက်မည်</button>
+      <button class="btn sun" id="saveShop">သိမ်းမည်</button>
+    </div>
+  </div>
+</div>
+<div class="sheet hide" id="auth">
+  <div class="scrim" id="aScrim"></div>
+  <form class="sb" id="aForm" autocomplete="off">
+    <div class="row"><h3>ဝင်ရောက်ရန်</h3><button type="button" class="btn sm" id="aClose">ပိတ်မည်</button></div>
+    <label class="f1">Username<input type="text" id="aUser" autocapitalize="none" autocomplete="username"></label>
+    <label class="f1">Password<input type="password" id="aPass" autocomplete="current-password"></label>
+    <div class="note" id="aErr" style="color:var(--bad);min-height:18px"></div>
+    <div class="brow"><button class="btn sun" type="submit">ဝင်မည်</button></div>
+  </form>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 const $ = s => document.querySelector(s);
-const LS = 'mz_rates_v2';
-const DEFAULTS = { thbmmk: 120, mmkthb: 125, updated: null, source: 'default' };
-const TZ = 'Asia/Bangkok';
-// Binance က browser ကနေ တိုက်ရိုက်ခေါ်တာ ပိတ်ထားတဲ့အတွက် Cloudflare Worker ကနေတစ်ဆင့် ခေါ်သည်
-const P2P_URL = 'https://binance-p2p.keekeego8.workers.dev';
-
+/* ပြင်ဆင်ခွင့် (username/password) - SHA-256("user:pass:mz") ကို ဒီမှာ ထားသည်။ ပြောင်းလိုရင် README ကြည့်ပါ */
+const AUTH_HASH = '918f0e062a6d372f5ad896faf35348fa0fe78092f762de12bc49a05371a3bba6';
+async function sha(t){ const b=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+function requireAuth(){
+  try{ if(sessionStorage.getItem('mz_auth')==='1') return Promise.resolve(true); }catch(e){}
+  return new Promise(res=>{ authRes=res; $('#aUser').value=''; $('#aPass').value=''; $('#aErr').textContent=''; $('#auth').classList.remove('hide'); setTimeout(()=>$('#aUser').focus(),50); });
+}
+let authRes=null;
+const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || undefined;
 const SYM = {THB:'฿', MMK:'K', USD:'$'};
-const BM = {THB:'ဘတ်', MMK:'ကျပ်', USD:'ဒေါ်လာ'};
+const BM  = {THB:'ဘတ်', MMK:'ကျပ်', USD:'ဒေါ်လာ'};
+const NM  = {THB:'ထိုင်းဘတ်', MMK:'မြန်မာကျပ်', USD:'အမေရိကန်ဒေါ်လာ'};
+const CLR = {THB:'--thb', MMK:'--mmk', USD:'--usd'};
+
+/* ───────── အခြေအနေ ───────── */
+const S = { pair:'thbmmk', shared:[], local:[], active:null, live:null, cbm:null, mca:null, fb:{thbmmk:120,mmkthb:125}, fbT:null, fx:null, sheetId:null };
+const LKS='mz_shops_v1', LKA='mz_active_v1', HK='mz_hist_v1', LK='mz_last_v2';
+try{ S.local = JSON.parse(localStorage.getItem(LKS)||'[]'); }catch(e){}
+try{ S.active = localStorage.getItem(LKA); }catch(e){}
+let hist = []; try{ hist = JSON.parse(localStorage.getItem(HK)||'[]').filter(x=>Date.now()-x[0]<6*3600e3); }catch(e){}
+
+const allShops = () => [...S.shared.map(x=>({...x,shared:true})), ...S.local];
+const shopRates = sh => ({ thbmmk: sh.sell100k>0 ? 1e5/sh.sell100k : null, mmkthb: sh.buy100k>0 ? 1e5/sh.buy100k : null, usdmmk: sh.usd>0 ? sh.usd : null });
+const activeShop = () => allShops().find(x=>x.id===S.active) || null;
+function mmRates(){
+  const sh = activeShop();
+  if(sh) return { ...shopRates(sh), src:sh.name, t:sh.updated, kind:'shop' };
+  if(S.mca) return { thbmmk:S.mca.thbmmk, mmkthb:S.mca.mmkthb, usdmmk:null, src:'MM Currency API', t:S.mca.t, kind:'auto' };
+  return { thbmmk:S.fb.thbmmk, mmkthb:S.fb.mmkthb, usdmmk:null, src:'မူလဈေး', t:S.fbT, kind:'fallback' };
+}
+function usdMmk(){            // ဒေါ်လာ → ကျပ်  (ဆိုင်ပို့စ်မရှိရင် ဘတ်နဲ့ cross)
+  const m = mmRates();
+  if(m.usdmmk) return {v:m.usdmmk, approx:false};
+  if(S.live && m.thbmmk) return {v:S.live.thb*m.thbmmk, approx:true};
+  return {v:0, approx:true};
+}
+
+/* ───────── ငွေကြေးအတွဲများ ───────── */
+const PAIRS = {
+  thbmmk:{from:'THB',to:'MMK',g:'thbmmk',opp:'mmkthb',chips:[100,500,1000,5000,10000,50000],dec:0,lbl:'1 ဘတ် =',unit:'ကျပ်',hd:2, rate:()=>mmRates().thbmmk||0, calc:(a,r)=>a*r, mm:'thbmmk'},
+  mmkthb:{from:'MMK',to:'THB',g:'thbmmk',opp:'thbmmk',chips:[100000,500000,1000000,5000000],dec:2,lbl:'1 ဘတ်ယူရန်',unit:'ကျပ်',hd:2, rate:()=>mmRates().mmkthb||0, calc:(a,r)=>r?a/r:0, mm:'mmkthb'},
+  usdthb:{from:'USD',to:'THB',g:'usdthb',opp:'thbusd',chips:[50,100,500,1000],dec:2,lbl:'1 ဒေါ်လာ =',unit:'ဘတ်',hd:3, live:true, rate:()=>S.live?S.live.thb:0, calc:(a,r)=>a*r},
+  thbusd:{from:'THB',to:'USD',g:'usdthb',opp:'usdthb',chips:[100,500,1000,5000],dec:2,lbl:'1 ဘတ် =',unit:'ဒေါ်လာ',hd:4, live:true, rate:()=>S.live?1/S.live.thb:0, calc:(a,r)=>a*r},
+  usdmmk:{from:'USD',to:'MMK',g:'usdmmk',opp:'mmkusd',chips:[50,100,500,1000],dec:0,lbl:'1 ဒေါ်လာ =',unit:'ကျပ်',hd:0, rate:()=>usdMmk().v, calc:(a,r)=>a*r, mm:'usdmmk'},
+  mmkusd:{from:'MMK',to:'USD',g:'usdmmk',opp:'usdmmk',chips:[100000,500000,1000000,5000000],dec:2,lbl:'1 ဒေါ်လာယူရန်',unit:'ကျပ်',hd:0, rate:()=>usdMmk().v, calc:(a,r)=>r?a/r:0, mm:'usdmmk'}
+};
+
+/* ───────── ကူညီ function များ ───────── */
+const fmt = (n,d=2) => isFinite(n) ? n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}) : '0';
+const fmtT = (d,sec=true) => { const x=new Date(d); return isNaN(x)?'–':x.toLocaleString('en-GB',{timeZone:TZ,day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',...(sec?{second:'2-digit'}:{}),hour12:false}); };
 const MD = s => String(s).replace(/\d/g, d => '၀၁၂၃၄၅၆၇၈၉'[d]);
-// ဥပမာ 120000 → "၁ သိန်း ၂ သောင်း ကျပ်"
+const toast = m => { const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1700); };
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ageDays = t => t ? (Date.now()-new Date(t))/864e5 : null;
+
+/* မြန်မာစာလုံးနဲ့ ရိုက်တဲ့ပမာဏ (၁သိန်း၂သောင်း) ကို ဂဏန်းပြောင်း */
+const UN = {'ကုဋေ':1e7,'သိန်း':1e5,'သောင်း':1e4,'ထောင်':1e3,'ရာ':100,'ဆယ်':10,'သန်း':1e6};
+function parseAmt(t){
+  t = String(t).replace(/[၀-၉]/g, d=>'၀၁၂၃၄၅၆၇၈၉'.indexOf(d)).replace(/[,\s]/g,'');
+  if(!t) return 0;
+  if(/^\d*\.?\d*$/.test(t)) return parseFloat(t)||0;
+  let total=0, last=0, m; const re=/(\d+(?:\.\d+)?)?(ကုဋေ|သိန်း|သောင်း|ထောင်|ရာ|ဆယ်|သန်း)/g;
+  while((m=re.exec(t))){ total += (m[1]?parseFloat(m[1]):1)*UN[m[2]]; last = re.lastIndex; }
+  const tail = t.slice(last); if(/^\d+(\.\d+)?$/.test(tail)) total += parseFloat(tail);
+  return total;
+}
+/* ဂဏန်း → မြန်မာစာလုံး  (120000 → ၁ သိန်း ၂ သောင်း ကျပ်) */
 function mmWords(n, unit, dec){
   if(!isFinite(n) || n<=0 || n>=1e12) return '';
-  let [ip, fp=''] = n.toFixed(dec).split('.');
-  fp = fp.replace(/0+$/,'');
-  let v = parseInt(ip,10); const parts = [];
+  let [ip, fp=''] = n.toFixed(dec).split('.'); fp = fp.replace(/0+$/,'');
+  let v = parseInt(ip,10); const parts=[];
   for(const [u,name] of [[1e7,'ကုဋေ'],[1e5,'သိန်း'],[1e4,'သောင်း'],[1e3,'ထောင်'],[1e2,'ရာ'],[10,'ဆယ်']]){
-    const c = Math.floor(v/u);
-    if(c>0){ parts.push(MD(c)+' '+name); v -= c*u; }
+    const c = Math.floor(v/u); if(c>0){ parts.push(MD(c)+' '+name); v -= c*u; }
   }
   if(v>0) parts.push(MD(v));
   let t = parts.length ? parts.join(' ') : '၀';
   if(fp) t += ' ဒသမ '+MD(fp);
   return t+' '+unit;
 }
-const CLR = {THB:'--thb', MMK:'--mmk', USD:'--usd'};
-const PAIRS = {
-  usdthb:{ from:'USD', to:'THB', fromN:'အမေရိကန်ဒေါ်လာ', toN:'ထိုင်းဘတ်', chips:[50,100,500,1000], dec:2,
-    label:'1 ဒေါ်လာ =', unit:'ဘတ်', calc:(a,r)=>a*r, live:true, hd:3, g:'usdthb', opp:'thbusd' },
-  thbusd:{ from:'THB', to:'USD', fromN:'ထိုင်းဘတ်', toN:'အမေရိကန်ဒေါ်လာ', chips:[100,500,1000,5000], dec:2,
-    label:'1 ဘတ် =', unit:'ဒေါ်လာ', calc:(a,r)=>a*r, live:true, hd:4, g:'usdthb', opp:'usdthb' },
-  thbmmk:{ from:'THB', to:'MMK', fromN:'ထိုင်းဘတ်', toN:'မြန်မာကျပ်', chips:[100,1000,5000,10000,50000], dec:0,
-    label:'1 ဘတ် =', unit:'ကျပ်', calc:(a,r)=>a*r, g:'thbmmk', opp:'mmkthb' },
-  mmkthb:{ from:'MMK', to:'THB', fromN:'မြန်မာကျပ်', toN:'ထိုင်းဘတ်', chips:[10000,50000,100000,500000,1000000,5000000], dec:2,
-    label:'1 ဘတ်ယူရန် ကျပ်', unit:'ကျပ်', calc:(a,r)=>a/r, g:'thbmmk', opp:'thbmmk' }
-};
 
-let cur='thbmmk', cbm=null, bn=null, bnErr=false, rates={...DEFAULTS}, live=null, spot=null, editing=false;
-const getRate = k => k==='usdthb' ? (live?live.thb:0) : k==='thbusd' ? (live?1/live.thb:0) : (bn&&bn[k]) ? bn[k] : rates[k];
-
-const fmt = (n,d=2) => isFinite(n) ? n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}) : '0';
-const fmtT = d => { const x=new Date(d); return isNaN(x)?'–':x.toLocaleString('en-GB',{timeZone:TZ,day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}); };
-const tickClock = () => { $('#clock').textContent = new Date().toLocaleTimeString('en-GB',{timeZone:TZ,hour12:false}); };
-const parse = s => parseFloat(String(s).replace(/[,\s]/g,'')) || 0;
-const toast = m => { const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1600); };
-
-async function loadRates(){
-  let base = {...DEFAULTS};
-  try{ const r = await fetch('rates.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ base = {...base, ...(await r.json()), source:'shared'}; } }catch(e){}
-  try{ const l = JSON.parse(localStorage.getItem(LS)||'null'); if(l) base = {...base, ...l, source:'local'}; }catch(e){}
-  rates = base;
+/* ───────── ဆိုင်ပို့စ်ဖတ်ခြင်း ───────── */
+const num = x => parseFloat(String(x).replace(/,/g,''));
+function kyatAmt(t){
+  let m = t.match(/(\d[\d,.]*)?\s*(သိန်း|သောင်း|သန်း|ထောင်)/);
+  if(m) return (m[1]?num(m[1]):1)*UN[m[2]];
+  m = t.match(/(\d[\d,]*)\s*(?:Ks|MMK|ကျပ်)/i);
+  return m ? num(m[1]) : 0;
+}
+function bahtAmt(t){ const m = t.match(/(\d[\d,.]*)\s*(?:B\b|฿|THB|ဘတ်)/i); return m ? num(m[1]) : 0; }
+function parsePost(t){
+  const out = {}, bl = t.split(/Buy\s*(THB|MMK|USD)/i);
+  const head = (bl[0]||'').split('\n').map(x=>x.replace(/[^\p{L}\p{N}\s().&'-]/gu,'').trim()).find(x=>/\p{L}/u.test(x)&&!/^\d/.test(x));
+  if(head) out.name = head.replace(/\s+/g,' ').slice(0,40);
+  for(let i=1;i<bl.length;i+=2){
+    const kind = bl[i].toUpperCase(), body = (bl[i+1]||'').split(/Buy\s/i)[0], pt = body.split(/-\s*>|→|=>/);
+    if(pt.length<2) continue;
+    if(kind==='THB'){ const b=bahtAmt(pt[0]), k=kyatAmt(pt[1]); if(b>0&&k>0) out.sell = b*1e5/k; }
+    else if(kind==='MMK'){ const k=kyatAmt(pt[0]), b=bahtAmt(pt[1]); if(b>0&&k>0) out.buy = b*1e5/k; }
+    else { const k=kyatAmt(pt[1]); if(k>0) out.usd = k; }
+  }
+  return out;
 }
 
-/* မြန်မာဗဟိုဘဏ် (CBM) */
+/* ───────── ဈေးရယူခြင်း ───────── */
+async function fetchT(url, opt={}, ms=10000){
+  const ctl = new AbortController(); const to = setTimeout(()=>ctl.abort(), ms);
+  try{ return await fetch(url, {...opt, signal:ctl.signal}); } finally { clearTimeout(to); }
+}
+async function loadShared(){
+  try{
+    const r = await fetchT('rates.json?t='+Date.now(), {cache:'no-store'}, 6000);
+    if(!r.ok) return;
+    const j = await r.json();
+    let shops = Array.isArray(j.shops) ? j.shops : [];
+    if(!shops.length && j.sell100k>0 && j.buy100k>0) shops = [{id:'shared-1',name:'ဆိုင်ဈေး',sell100k:j.sell100k,buy100k:j.buy100k,updated:j.updated}];
+    S.shared = shops.filter(x=>x && x.id && x.name);
+    if(j.fallback){ S.fb = {...S.fb, ...j.fallback}; S.fbT = j.updated||null; }
+    else if(j.thbmmk>0){ S.fb = {thbmmk:j.thbmmk, mmkthb:j.mmkthb||j.thbmmk}; S.fbT = j.updated||null; }
+  }catch(e){}
+  if(S.active===null || !allShops().some(x=>x.id===S.active) && S.active!=='auto'){
+    S.active = S.shared[0] ? S.shared[0].id : 'auto';
+  }
+}
 function parseCBM(j){
   let base = j.base || j.base_currency || null, list = [];
   const src = j.rates || j.data || j;
@@ -266,164 +389,314 @@ function parseCBM(j){
 }
 async function loadCBM(){
   try{
-    const r = await fetch('https://api.frankfurter.dev/v2/providers/cbm/rates');
+    const r = await fetchT('https://api.frankfurter.dev/v2/providers/cbm/rates');
     const c = parseCBM(await r.json());
-    if(c){ cbm = {rate:c.mmkPerThb, src:'CBM', t:c.date}; return; }
+    if(c){ S.cbm = {rate:c.mmkPerThb, src:'CBM', t:c.date}; return; }
   }catch(e){}
-  if(live && live.mmk) cbm = {rate:live.mmk/live.thb, src:'ခန့်မှန်း', t:null};
+  if(S.live && S.live.mmk) S.cbm = {rate:S.live.mmk/S.live.thb, src:'ခန့်မှန်း', t:null};
 }
-
-/* Binance P2P (USDT ကြားခံ) – Worker ကနေတစ်ဆင့် */
-let bnMsg = '';
-async function fetchT(url, opt={}){
-  const ctl = new AbortController(); const to = setTimeout(()=>ctl.abort(), 10000);
-  try{ return await fetch(url, {...opt, signal:ctl.signal}); } finally { clearTimeout(to); }
-}
-const why = e => e && e.name==='AbortError' ? 'အချိန်ကုန်' : (e && e.worker) ? e.message : (e instanceof TypeError ? 'Worker ကို ချိတ်မရ' : (e && e.message) || 'မသိ');
-async function p2p(fiat, tradeType){
-  const r = await fetchT(P2P_URL,{
-    method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({fiat, page:1, rows:10, tradeType, asset:'USDT', countries:[], proMerchantAds:false, shieldMerchantAds:false, publisherType:null, payTypes:[], classifies:['mass','profession']})
-  });
-  if(!r.ok) throw new Error(fiat+' HTTP '+r.status);
-  const j = await r.json();
-  const ps = (j.data||[]).map(x=>parseFloat(x.adv.price)).filter(v=>v>0).slice(0,5).sort((a,b)=>a-b);
-  if(!ps.length) throw new Error(fiat+' ကြော်ငြာမတွေ့');
-  return ps[Math.floor(ps.length/2)];
-}
-async function loadBinance(){
-  let errA;
+async function loadMCA(){
   try{
-    const r = await fetchT(P2P_URL+'?calc=1');
-    let j; try{ j = await r.json(); }catch(e){ throw new Error('HTTP '+r.status); }
-    if(!j.ok){ const e = new Error(j.error || ('HTTP '+r.status)); e.worker = true; throw e; }
-    bn = { thbmmk:j.thbmmk, mmkthb:j.mmkthb, t:new Date(j.t||Date.now()) }; bnErr = false; bnMsg=''; render(); return;
-  }catch(e){ errA = e; }
-  try{
-    const [thbBuy, thbSell, mmkBuy, mmkSell] = await Promise.all([p2p('THB','BUY'),p2p('THB','SELL'),p2p('MMK','BUY'),p2p('MMK','SELL')]);
-    bn = { thbmmk: mmkSell/thbBuy, mmkthb: mmkBuy/thbSell, t: new Date() }; bnErr = false; bnMsg=''; 
-  }catch(e){ bnErr = true; bnMsg = why(errA && errA.worker ? errA : e); }
-  render();
-}
-
-/* USD/THB – Binance spot ကို ၅ စက္ကန့်တစ်ခါ */
-function applySpot(){ if(!spot) return; live = {...(live||{}), thb:spot.thb, t:spot.t, src:'Binance'}; render(); }
-async function loadSpot(){
-  try{
-    const r = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=USDTTHB');
-    const v = parseFloat((await r.json()).price);
-    if(v>0){ spot = {thb:v, t:Date.now()}; applySpot(); }
+    const r = await fetchT('https://myanmar-currency-api.github.io/api/latest.json');
+    const j = await r.json();
+    const e = (j.data||[]).find(x=>String(x.currency).toUpperCase()==='THB');
+    const a = e && parseFloat(e.buy), b = e && parseFloat(e.sell);
+    if(a>0 && b>0){
+      const t = j.epoch ? new Date(j.epoch*1000) : new Date(String(j.timestamp).replace(' ','T')+'Z');
+      S.mca = { thbmmk:Math.min(a,b), mmkthb:Math.max(a,b), t };   // buy/sell အဓိပ္ပာယ်မသေချာလို့ နိမ့်/မြင့်နဲ့ ခွဲ
+    }
   }catch(e){}
 }
 async function loadLive(){
   try{
-    const r = await fetch('https://open.er-api.com/v6/latest/USD');
+    const r = await fetchT('https://open.er-api.com/v6/latest/USD');
     const j = await r.json();
-    live = { thb:j.rates.THB, mmk:j.rates.MMK, t:j.time_last_update_utc, src:'er' };
-    if(spot) applySpot();
-  }catch(e){ if(!spot) toast('Live ဈေး ယူ၍မရပါ'); }
-  await loadCBM();
-  render();
+    const keep = S.fx ? {thb:S.fx.thb, t:S.fx.t, src:'Coinbase'} : {thb:j.rates.THB, t:j.time_last_update_utc, src:'er'};
+    S.live = { mmk:j.rates.MMK, ...keep };
+  }catch(e){ if(!S.fx) toast('Live ဈေး ယူ၍မရပါ'); }
 }
-async function refreshAll(){ await loadLive(); loadBinance(); }
+async function loadFx(){
+  try{
+    const r = await fetchT('https://api.coinbase.com/v2/exchange-rates?currency=USD', {}, 8000);
+    const v = parseFloat((await r.json()).data.rates.THB);
+    if(v>0){
+      S.fx = {thb:v, t:Date.now()};
+      S.live = {...(S.live||{}), thb:v, t:S.fx.t, src:'Coinbase'};
+      const now=Date.now(), last=hist[hist.length-1];
+      if(!last || now-last[0]>=10000){ hist.push([now,v]); if(hist.length>300) hist.shift(); try{localStorage.setItem(HK,JSON.stringify(hist));}catch(e){} }
+      saveLast(); render();
+    }
+  }catch(e){}
+}
+async function refreshAll(){
+  await loadLive(); await Promise.all([loadCBM(), loadMCA()]);
+  saveLast(); render();
+}
+function saveLast(){ try{ localStorage.setItem(LK, JSON.stringify({live:S.live,cbm:S.cbm,mca:S.mca})); }catch(e){} }
+function restoreLast(){
+  try{
+    const l = JSON.parse(localStorage.getItem(LK)||'null'); if(!l) return;
+    S.live = l.live||null; S.cbm = l.cbm||null;
+    if(l.mca){ S.mca = l.mca; S.mca.t = new Date(S.mca.t); }
+  }catch(e){}
+}
 
-function saveLocal(){ localStorage.setItem(LS, JSON.stringify({thbmmk:rates.thbmmk,mmkthb:rates.mmkthb,updated:rates.updated})); }
-
+/* ───────── ပုံဆွဲခြင်း ───────── */
+function sparkHTML(){
+  if(hist.length<2) return '';
+  const w=140,h=28, vs=hist.map(x=>x[1]), mn=Math.min(...vs), mx=Math.max(...vs), rg=(mx-mn)||1e-4;
+  const t0=hist[0][0], t1=hist[hist.length-1][0], tr=(t1-t0)||1;
+  const pts=hist.map(([t,v])=>`${((t-t0)/tr*w).toFixed(1)},${(h-3-((v-mn)/rg)*(h-6)).toFixed(1)}`).join(' ');
+  const ch=(vs[vs.length-1]-vs[0])/vs[0]*100, up=ch>=0, col=up?'#0a9c5c':'#e0364a';
+  const mins=Math.max(1,Math.round((t1-t0)/60000));
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div class="tr" style="color:${col}">${up?'▲':'▼'} ${Math.abs(ch).toFixed(3)}% · ${mins<90?mins+' မိနစ်':Math.round(mins/60)+' နာရီ'}</div>`;
+}
+/* ပမာဏအလိုက် ငွေစက္ကူပုံ (ကိုယ်ပိုင်ဒီဇိုင်း) */
+function tier(c, n){
+  if(c==='THB') return n>=1000 ? {d:1000,c:'#d9a574'} : n>=500 ? {d:500,c:'#b79bff'} : n>=100 ? {d:100,c:'#ff8f84'} : {d:20,c:'#7fe3a1'};
+  if(c==='USD') return n>=100 ? {d:100,c:'#8fdcb0'} : n>=50 ? {d:50,c:'#f3b7a8'} : n>=10 ? {d:10,c:'#ffd98a'} : {d:1,c:'#b6e2c3'};
+  return {d:'',c:'#ffd45e'};
+}
+function artSVG(c, n){
+  const t = tier(c, n), sym = SYM[c];
+  const cnt = n>0 ? Math.min(4, 1 + Math.floor(Math.log10(Math.max(n,1))/2)) : 1;
+  const wave = (k,A,f) => { let d=''; for(let x=12;x<=108;x+=3){ d+=(x===12?'M':'L')+x+' '+(28+A*Math.sin(x/f+k)).toFixed(1); } return d; };
+  const waves = [0,1,2].map(k=>`<path d="${wave(k*1.1,5+k*1.5,7+k)}" fill="none" stroke="#111" stroke-opacity=".28" stroke-width="1"/>`).join('');
+  let body='';
+  for(let i=cnt-1;i>=0;i--){
+    const rot=-7+i*5, dx=-i*10, dy=-i*3;
+    body += `<g transform="translate(${14+dx} ${6+dy}) rotate(${rot} 60 28)">
+      <rect x="3" y="3" width="120" height="58" rx="7" fill="#111"/>
+      <rect x="0" y="0" width="120" height="58" rx="7" fill="${t.c}" stroke="#111" stroke-width="2.5"/>
+      <rect x="5" y="5" width="110" height="48" rx="4" fill="none" stroke="#111" stroke-opacity=".45" stroke-dasharray="2 3"/>
+      ${waves}
+      <circle cx="60" cy="29" r="14" fill="#fff" fill-opacity=".55" stroke="#111" stroke-width="2"/>
+      <text x="60" y="35" text-anchor="middle" font-family="Archivo Black,sans-serif" font-size="16" fill="#111">${sym}</text>
+      ${t.d!==''?`<text x="10" y="17" font-family="Archivo Black,sans-serif" font-size="10" fill="#111">${t.d}</text><text x="110" y="49" text-anchor="end" font-family="Archivo Black,sans-serif" font-size="10" fill="#111">${t.d}</text>`:''}
+    </g>`;
+  }
+  return `<svg viewBox="0 0 150 72">${body}</svg>`;
+}
+let lastRes=null, lastKey='', tw=0;
 function fitOut(){
-  const el = $('#out'); let size = 40; el.style.fontSize = size+'px';
-  while(el.scrollWidth > el.clientWidth && size > 12){ size--; el.style.fontSize = size+'px'; }
+  const el=$('#out'); let size=30; el.style.fontSize=size+'px';
+  while(el.scrollWidth>el.clientWidth && size>12){ size--; el.style.fontSize=size+'px'; }
+}
+function showOut(res,p){
+  const el=$('#out'), unit='';
+  cancelAnimationFrame(tw);
+  if(lastKey!==S.pair){ lastKey=S.pair; lastRes=null; }
+  const from = lastRes===null ? res : lastRes; lastRes = res;
+  if(from===res || matchMedia('(prefers-reduced-motion:reduce)').matches){ el.value=fmt(res,p.dec); fitOut(); return; }
+  const t0=performance.now(), D=260;
+  const step=now=>{ const k=Math.min(1,(now-t0)/D), e=1-Math.pow(1-k,3);
+    el.value=fmt(k<1?from+(res-from)*e:res,p.dec); fitOut(); if(k<1) tw=requestAnimationFrame(step); };
+  tw=requestAnimationFrame(step);
 }
 
+/* ───────── render ───────── */
+let prevUsd=null, editTo=false;
 function render(){
-  const p = PAIRS[cur], r = getRate(cur);
+  const p = PAIRS[S.pair], r = p.rate();
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x.dataset.g===p.g));
-  $('#tabs').dataset.i = p.g==='usdthb' ? 1 : 0;
-
-  // panels
   $('#pFrom').style.setProperty('--c', `var(${CLR[p.from]})`);
   $('#pTo').style.setProperty('--c', `var(${CLR[p.to]})`);
-  $('#fromCoin').textContent = SYM[p.from]; $('#toCoin').textContent = SYM[p.to];
-  $('#inLbl').innerHTML = `${p.fromN} <b>${p.from}</b>`;
-  $('#outLbl').innerHTML = `ရရှိမည့် ${p.toN} <b>${p.to}</b>`;
-  $('#chips').innerHTML = p.chips.map(c=>`<button class="chip" data-v="${c}">${fmt(c,0)}</button>`).join('');
+  $('#fromCoin').textContent=SYM[p.from]; $('#toCoin').textContent=SYM[p.to];
+  $('#inLbl').innerHTML = `${NM[p.from]}`;
+  $('#outLbl').innerHTML = `${NM[p.to]}`;
+  const chipsKey = S.pair; if($('#chips').dataset.k!==chipsKey){ $('#chips').dataset.k=chipsKey; $('#chips').innerHTML = p.chips.map(c=>`<button class="chip" data-v="${c}">${fmt(c,0)}</button>`).join(''); }
 
-  // result
-  const a = parse($('#amt').value);
-  const res = p.calc(a, r);
-  $('#out').textContent = fmt(res, p.dec) + ' ' + BM[p.to];
-  fitOut();
+  let raw = $('#amt').value, a = parseAmt(raw), res;
+  if(editTo){
+    res = parseAmt($('#out').value); const u = p.calc(1, r); a = u ? res/u : 0;
+    if(document.activeElement!==$('#amt')){ $('#amt').value = a? fmt(a,2):''; raw=''; }
+    fitOut();
+  } else { res = p.calc(a, r); showOut(res, p); }
+  $('#outUnit').textContent = BM[p.to];
+  $('#hint').textContent = /[^\d.,\s]/.test(raw) && a>0 ? '= '+fmt(a,2) : '';
   $('#words').textContent = mmWords(res, BM[p.to], p.dec);
-  $('#rl').innerHTML = `${p.label} <b>${r?fmt(r,p.hd||2):'–'} ${p.unit}</b>`;
-  $('#rs').textContent = p.live ? (live&&live.src==='Binance' ? 'Live · Binance' : 'Live ဈေး') : (bn ? 'နယ်စပ်ပေါက် · Binance' : 'နယ်စပ်ပေါက်ဈေး');
+  $('#art').innerHTML = artSVG(p.to, res);
 
-  // compare with CBM
-  let cmp = '';
-  if(cbm && a && !p.live){
-    const offRes = p.calc(a, cbm.rate);
-    const diff = res - offRes, pct = offRes ? diff/offRes*100 : 0, good = diff>=0;
-    cmp = `<span>🏦 ဘဏ်ပေါက်ဈေး ${fmt(offRes,p.dec)} ${p.to}</span><span class="${good?'up':'down'}">${good?'▲':'▼'} ${fmt(Math.abs(diff),p.dec)} ${p.to} (${pct>=0?'+':''}${pct.toFixed(1)}%)</span>`;
+  // ဈေးစာကြောင်း
+  const m = mmRates(); let srcTxt='';
+  if(p.live) srcTxt = S.live&&S.live.src==='Coinbase' ? 'Live · Coinbase' : 'နေ့စဉ်ဈေး';
+  else if(p.mm==='usdmmk') srcTxt = usdMmk().approx ? 'ခန့်မှန်း (cross)' : m.src;
+  else srcTxt = m.src;
+  $('#rl').innerHTML = `${p.lbl} <b>${r?fmt(r,p.hd):'–'} ${p.unit}</b>`;
+  $('#rs').textContent = srcTxt;
+  let dl='';
+  if(S.pair==='thbmmk' && r) dl = `ဆိုင်ပို့စ်ပုံစံ: ${fmt(1e5/r,2)} ဘတ် = ၁ သိန်း`;
+  if(S.pair==='mmkthb' && r) dl = `ဆိုင်ပို့စ်ပုံစံ: ၁ သိန်း = ${fmt(1e5/r,2)} ဘတ်`;
+  const age = ageDays(m.t); if(!p.live && m.kind!=='fallback' && age>1.5) dl += (dl?' · ':'')+`⚠ ဈေးဟောင်း (${Math.floor(age)} ရက်)`;
+  $('#dl').textContent = dl;
+
+  // ဘဏ်ပေါက်ဈေးနဲ့ နှိုင်း
+  let cmp='';
+  if(S.cbm && a && (S.pair==='thbmmk'||S.pair==='mmkthb')){
+    const off = p.calc(a, S.cbm.rate), diff=res-off, pct=off?diff/off*100:0, good=diff>=0;
+    cmp = `<span>🏦 ဘဏ်ပေါက်ဈေး ${fmt(off,p.dec)} ${BM[p.to]}</span><span class="${good?'up':'down'}">${good?'▲':'▼'} ${fmt(Math.abs(diff),p.dec)} (${pct>=0?'+':''}${pct.toFixed(1)}%)</span>`;
   }
   $('#cmp').innerHTML = cmp;
 
-  // board
-  const lrows = [
-    ['ဒေါ်လာ 1 USD'+(live&&live.src==='Binance'?' · Binance':''), live?fmt(getRate('usdthb'),3):'…', 'ဘတ်'],
-    ['ဘဏ်ပေါက်ဈေး CBM'+(cbm&&cbm.src!=='CBM'?' · ခန့်မှန်း':''), cbm?fmt(cbm.rate,2):'…', 'ကျပ်']
-  ];
-  $('#ratesLive').innerHTML = lrows.map(([n,v,u])=>`<div class="rt"><div class="n">${n}</div><div class="v l">${v}<small>${u}</small></div></div>`).join('');
-  const rows = [
-    ['thbmmk','ဘတ်ရောင်း 1 THB'],
-    ['mmkthb','ဘတ်ဝယ် 1 THB']
-  ];
-  $('#rates').innerHTML = rows.map(([k,n])=>`<div class="rt"><div class="n">${n}</div>${
-    editing ? `<input data-k="${k}" inputmode="decimal" value="${rates[k]}" aria-label="${n}">` : `<div class="v e">${fmt(getRate(k),2)}<small>ကျပ်</small></div>`}</div>`).join('');
-  $('#liveT').textContent = live ? fmtT(live.t) : '–';
-  $('#bdT').textContent = bn ? fmtT(bn.t)+' · Binance' : (rates.updated ? fmtT(rates.updated) : '–') + (bnErr ? ' · Binance ချိတ်မရ'+(bnMsg?' ('+bnMsg+')':'') : '');
-  $('#editActions').classList.toggle('hide', !editing);
-  $('#editNote').textContent = bn ? 'Binance မရတဲ့အခါ သုံးမယ့်ဈေးကို ပြင်နေသည်' : 'ကိုယ်တိုင်ထည့်ထားသော နယ်စပ်ပေါက်ဈေး';
-  $('#editBtn').textContent = editing ? 'ပိတ်မည်' : 'ပြင်မည်';
-
-  // badge
-  const b = $('#badge');
-  if(bn){ b.textContent='Binance P2P'; b.className='badge ok'; }
-  else if(rates.source==='default'){ b.textContent='မပြင်ရသေး'; b.className='badge'; }
-  else { b.textContent='နယ်စပ်ပေါက်ဈေး'; b.className='badge ok'; }
+  renderTiles(m);
+  renderShops(a);
+}
+function renderTiles(m){
+  const usd = S.live ? S.live.thb : 0; let fl='';
+  if(prevUsd!==null && usd && usd!==prevUsd) fl = usd>prevUsd?' fu':' fd';
+  if(usd) prevUsd=usd;
+  const live = S.live && S.live.src==='Coinbase';
+  $('#ratesLive').innerHTML =
+    `<div class="rt"><div class="n">ဒေါ်လာ 1 ခု${live?'':' (နေ့စဉ်)'}</div><div class="v${fl}">${usd?fmt(usd,3):'…'}<small>ဘတ်</small></div>${sparkHTML()}</div>`+
+    `<div class="rt"><div class="n">ဘဏ်ပေါက်ဈေး${S.cbm&&S.cbm.src!=='CBM'?' (ခန့်မှန်း)':''}</div><div class="v">${S.cbm?fmt(S.cbm.rate,2):'…'}<small>ကျပ်/ဘတ်</small></div></div>`;
+  $('#liveT').textContent = S.live ? fmtT(S.live.t)+(live?' · Coinbase':'') : '–';
+  const um = usdMmk();
+  $('#rates').innerHTML =
+    `<div class="rt"><div class="n">ဘတ်ရောင်း</div><div class="v">${m.thbmmk?fmt(m.thbmmk,2):'–'}<small>ကျပ်</small></div></div>`+
+    `<div class="rt"><div class="n">ဘတ်ဝယ်</div><div class="v">${m.mmkthb?fmt(m.mmkthb,2):'–'}<small>ကျပ်</small></div></div>`+
+    `<div style="padding:6px 0 8px"><span class="src" title="${esc(m.src)}">${esc(m.src)}</span></div>`;
+  $('#bdT').textContent = m.t ? fmtT(m.t, false) : '–';
+}
+function renderShops(a){
+  const p=PAIRS[S.pair];
+  $('#shopBtn').classList.toggle('hide', !p.mm);
+  if(!p.mm){ closePop(); return; }
+  const base = a>0 ? a : p.chips[1];
+  const items = [];
+  allShops().forEach(sh=>{ const v = shopRates(sh)[p.mm]; if(v) items.push({id:sh.id, name:sh.name, sh, v, res:p.calc(base,v), t:sh.updated, mine:!sh.shared}); });
+  if(S.mca && p.mm!=='usdmmk'){ const v = S.mca[p.mm]; if(v) items.push({id:'auto', name:'အလိုအလျောက် (MM Currency API)', v, res:p.calc(base,v), t:S.mca.t, auto:true}); }
+  const best = items.length>1 ? items.reduce((x,y)=>y.res>x.res?y:x).id : null;
+  $('#shopCnt').textContent=items.length;
+  $('#shopSub').textContent = a>0 ? `${fmt(a,0)} ${BM[p.from]} အတွက်` : `နမူနာ ${fmt(base,0)} ${BM[p.from]} အတွက်`;
+  if(!items.length){ $('#slist').innerHTML = `<div class="empty">ဆိုင်ဈေး မရှိသေးပါ။ အပေါ်က "+ ဆိုင်ထည့်" ကိုနှိပ်ပြီး ဆိုင်ပို့စ်ကို paste လုပ်ပါ။</div>`; return; }
+  $('#slist').innerHTML = items.map(it=>{
+    const sel = S.active===it.id;
+    const rr = it.sh ? shopRates(it.sh) : null;
+    const detail = it.sh
+      ? (p.mm==='usdmmk' ? `၁ ဒေါ်လာ = ${fmt(it.v,0)} ကျပ်` : `ဘတ်ရောင်း ${fmt(rr.thbmmk||0,2)} · ဘတ်ဝယ် ${fmt(rr.mmkthb||0,2)}`)
+      : `ဘတ်ရောင်း ${fmt(S.mca.thbmmk,2)} · ဘတ်ဝယ် ${fmt(S.mca.mmkthb,2)}`;
+    return `<button class="shop${sel?' sel':''}" data-id="${esc(it.id)}">
+      <span class="nm">${esc(it.name)}${best===it.id?'<span class="tag g">⭐ အကောင်းဆုံး</span>':''}${sel?'<span class="tag">သုံးနေသည်</span>':''}</span>
+      <span class="rt2">${detail}${it.t?' · '+fmtT(it.t,false):''}</span>
+      <span class="rs">${fmt(it.res,p.dec)}<small>${BM[p.to]}</small></span>
+      ${it.mine?`<span class="ed"><span class="btn sm" data-edit="${esc(it.id)}" role="button">ပြင်</span></span>`:''}
+    </button>`;
+  }).join('');
 }
 
-/* events */
-$('#tabs').addEventListener('click', e=>{
-  const t = e.target.closest('.tab'); if(!t) return;
-  cur = t.dataset.g; $('#amt').value=''; render();
-});
-$('#swap').addEventListener('click', ()=>{ cur = PAIRS[cur].opp; render(); });
+/* ───────── ဆိုင်ထည့်/ပြင် sheet ───────── */
+function updatePrev(){
+  const s=parseAmt($('#inSell').value), b=parseAmt($('#inBuy').value);
+  $('#efPrev').innerHTML = (s>0&&b>0)
+    ? `၁ ဘတ်ရောင်းရင် <b>${fmt(1e5/s,2)}</b> ကျပ်ရမယ် · ၁ ဘတ်ဝယ်ရင် <b>${fmt(1e5/b,2)}</b> ကျပ်ပေးရမယ်`
+    : 'ဘတ်ဈေး နှစ်ခု ထည့်ပါ';
+}
+function openSheet(id){
+  S.sheetId = id||null;
+  const sh = id ? S.local.find(x=>x.id===id) : null;
+  $('#sheetT').textContent = sh ? 'ဆိုင်ဈေး ပြင်ရန်' : 'ဆိုင်ဈေး ထည့်ရန်';
+  $('#paste').value=''; $('#inName').value=sh?sh.name:'bo bo hein'; $('#inSell').value=sh?sh.sell100k:''; $('#inBuy').value=sh?sh.buy100k:''; $('#inUsd').value=sh&&sh.usd?sh.usd:'';
+  $('#delShop').classList.toggle('hide', !sh);
+  updatePrev(); $('#sheet').classList.remove('hide');
+}
+const closeSheet = () => $('#sheet').classList.add('hide');
+function saveShops(){ try{ localStorage.setItem(LKS, JSON.stringify(S.local)); localStorage.setItem(LKA, S.active||'auto'); }catch(e){} }
+
+/* ───────── events ───────── */
+$('#tabs').addEventListener('click', e=>{ const t=e.target.closest('.tab'); if(!t) return; S.pair=t.dataset.g; editTo=false; $('#amt').value=''; render(); });
+$('#swap').addEventListener('click', ()=>{ S.pair = PAIRS[S.pair].opp; editTo=false; render(); });
 $('#amt').addEventListener('input', e=>{
-  const raw = e.target.value.replace(/[^0-9.]/g,'');
-  const [i,...d] = raw.split('.');
-  e.target.value = (i?Number(i).toLocaleString('en-US'):'') + (d.length?'.'+d.join(''):'');
+  editTo=false;
+  const raw = e.target.value;
+  if(!/[^\d.,\s]/.test(raw)){                       // ဂဏန်းသက်သက် → ကော်မာထည့်
+    const clean = raw.replace(/[^0-9.]/g,''), [i,...d]=clean.split('.');
+    e.target.value = (i?Number(i).toLocaleString('en-US'):'')+(d.length?'.'+d.join(''):'');
+  }
   render();
 });
-$('#chips').addEventListener('click', e=>{
-  const c = e.target.closest('.chip'); if(!c) return;
-  $('#amt').value = Number(c.dataset.v).toLocaleString('en-US'); render();
+$('#out').addEventListener('input', e=>{
+  const clean=e.target.value.replace(/[^0-9.]/g,''), [i,...d]=clean.split('.');
+  e.target.value=(i?Number(i).toLocaleString('en-US'):'')+(d.length?'.'+d.join(''):'');
+  editTo=true; render();
 });
+$('#out').addEventListener('focus', e=>e.target.select());
+$('#chips').addEventListener('click', e=>{ const c=e.target.closest('.chip'); if(!c) return; editTo=false; $('#amt').value=Number(c.dataset.v).toLocaleString('en-US'); render(); });
 $('#copy').addEventListener('click', ()=>{
-  const v = $('#out').textContent;
+  const v=$('#out').value+' '+BM[PAIRS[S.pair].to];
   (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('ကူးပြီးပါပြီ')).catch(()=>toast(v));
 });
-$('#editBtn').addEventListener('click', ()=>{ editing=!editing; render(); });
-$('#saveBtn').addEventListener('click', ()=>{
-  document.querySelectorAll('#rates input').forEach(i=>{ const v=parse(i.value); if(v>0) rates[i.dataset.k]=v; });
-  rates.updated = new Date().toISOString(); rates.source='local';
-  saveLocal(); editing=false; render(); toast('သိမ်းပြီးပါပြီ');
+$('#share').addEventListener('click', async ()=>{
+  const p=PAIRS[S.pair], a=parseAmt($('#amt').value), r=p.rate();
+  if(!a){ toast('ပမာဏ အရင်ထည့်ပါ'); return; }
+  const res=p.calc(a,r), m=mmRates();
+  const txt = `💱 ${fmt(a,2)} ${BM[p.from]} → ${fmt(res,p.dec)} ${BM[p.to]}\n(${mmWords(res,BM[p.to],p.dec)})\n${p.lbl} ${fmt(r,p.hd)} ${p.unit}${p.live?'':'\nဈေးရင်းမြစ် - '+m.src}\n🕐 ${fmtT(Date.now(),false)} (${TZ||'local'})`;
+  try{ if(navigator.share){ await navigator.share({text:txt}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  try{ await navigator.clipboard.writeText(txt); toast('ကူးပြီးပါပြီ၊ paste လုပ်ပြီး ပို့ပါ'); }catch(e){ toast('မျှဝေလို့မရပါ'); }
 });
-$('#resetBtn').addEventListener('click', async ()=>{
-  localStorage.removeItem(LS); editing=false; await loadRates(); render(); toast('မူလဈေးသို့ ပြန်ထားပြီး');
+$('#slist').addEventListener('click', e=>{
+  const ed = e.target.closest('[data-edit]'); if(ed){ e.stopPropagation(); closePop(); requireAuth().then(ok=>{ if(ok) openSheet(ed.dataset.edit); }); return; }
+  const c = e.target.closest('.shop'); if(!c) return;
+  S.active = c.dataset.id; saveShops(); closePop(); render(); toast('ဒီဆိုင်ဈေးကို သုံးပါပြီ');
+});
+const closePop = () => $('#shopPop').classList.add('hide');
+$('#shopBtn').addEventListener('click', ()=>$('#shopPop').classList.remove('hide'));
+$('#shopScrim').addEventListener('click', closePop);
+$('#closePop').addEventListener('click', closePop);
+$('#addShop').addEventListener('click', async ()=>{ closePop(); if(await requireAuth()) openSheet(null); });
+function authDone(ok){ $('#auth').classList.add('hide'); if(authRes){ authRes(ok); authRes=null; } }
+$('#aClose').addEventListener('click', ()=>authDone(false));
+$('#aScrim').addEventListener('click', ()=>authDone(false));
+$('#aForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  if(!(window.crypto&&crypto.subtle)){ $('#aErr').textContent='ဒီ browser မှာ မသုံးနိုင်ပါ (https လိုသည်)'; return; }
+  const h = await sha($('#aUser').value.trim()+':'+$('#aPass').value+':mz');
+  if(h===AUTH_HASH){ try{sessionStorage.setItem('mz_auth','1');}catch(e){} authDone(true); }
+  else $('#aErr').textContent='Username သို့မဟုတ် Password မှားနေပါတယ်';
+});
+$('#closeSheet').addEventListener('click', closeSheet);
+$('#scrim').addEventListener('click', closeSheet);
+['#inSell','#inBuy'].forEach(id=>$(id).addEventListener('input', updatePrev));
+$('#parseBtn').addEventListener('click', ()=>{
+  const r = parsePost($('#paste').value);
+  if(!r.sell && !r.buy && !r.usd){ toast('ပို့စ်ထဲက ဈေးကို မဖတ်နိုင်ပါ'); return; }
+  if(r.name && !$('#inName').value.trim()) $('#inName').value = r.name;
+  if(r.sell) $('#inSell').value = +r.sell.toFixed(2);
+  if(r.buy) $('#inBuy').value = +r.buy.toFixed(2);
+  if(r.usd) $('#inUsd').value = r.usd;
+  updatePrev(); toast('ဖတ်ပြီးပါပြီ၊ စစ်ပြီး သိမ်းပါ');
+});
+$('#saveShop').addEventListener('click', ()=>{
+  const name=$('#inName').value.trim(), s=parseAmt($('#inSell').value), b=parseAmt($('#inBuy').value), u=parseAmt($('#inUsd').value);
+  if(!name){ toast('ဆိုင်နာမည် ထည့်ပါ'); return; }
+  if(!(s>0 && b>0)){ toast('ဘတ်ဈေး နှစ်ခုလုံး ထည့်ပါ'); return; }
+  const rec = {name, sell100k:s, buy100k:b, usd:u>0?u:0, updated:new Date().toISOString()};
+  if(S.sheetId){ const x=S.local.find(y=>y.id===S.sheetId); if(x) Object.assign(x,rec); }
+  else { const id='l'+Date.now(); S.local.push({id,...rec}); S.active=id; }
+  saveShops(); closeSheet(); render(); toast('သိမ်းပြီးပါပြီ');
+});
+$('#delShop').addEventListener('click', ()=>{
+  if(!S.sheetId) return;
+  S.local = S.local.filter(x=>x.id!==S.sheetId);
+  if(S.active===S.sheetId) S.active = S.shared[0] ? S.shared[0].id : 'auto';
+  saveShops(); closeSheet(); render(); toast('ဖျက်ပြီးပါပြီ');
 });
 
+/* App အဖြစ် install */
+let dip=null;
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); dip=e; $('#install').classList.remove('hide'); });
+$('#install').addEventListener('click', async ()=>{ if(!dip) return; dip.prompt(); await dip.userChoice; dip=null; $('#install').classList.add('hide'); });
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* စတင် */
 (async()=>{
-  await loadRates(); render(); tickClock(); setInterval(tickClock, 1000);
-  loadSpot(); setInterval(loadSpot, 5000);
-  refreshAll(); setInterval(refreshAll, 120000);
+  restoreLast();
+  const tick = () => { $('#clock').textContent = new Date().toLocaleTimeString('en-GB',{timeZone:TZ,hour12:false}); };
+  const off=-new Date().getTimezoneOffset(), sg=off>=0?'+':'-', ah=Math.floor(Math.abs(off)/60), am=Math.abs(off)%60;
+  $('#tzl').textContent=(TZ||'')+' · UTC'+sg+ah+(am?':'+String(am).padStart(2,'0'):'');
+  tick(); setInterval(tick,1000);
+  await loadShared(); render();
+  loadFx(); setInterval(loadFx, 15000);
+  refreshAll(); setInterval(refreshAll, 300000);
 })();
 </script>
 </body>
